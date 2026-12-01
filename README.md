@@ -426,6 +426,27 @@ Exits `0` when all checks pass or warn. Exits `1` if any check fails.
 
 ---
 
+### `resend feedback`
+
+Send feedback about Resend to the Resend team.
+
+```bash
+resend feedback --message "The domains verify output does not say which record failed"
+```
+
+| Flag                | Description                                                       |
+| ------------------- | ----------------------------------------------------------------- |
+| `--message <text>`  | The feedback itself (required in non-interactive mode)            |
+| `--metadata <json>` | JSON object with short extra context, like the failing command    |
+
+The CLI version and the detected AI agent are added to the metadata automatically. Works with sending-access keys.
+
+```json
+{ "object": "feedback", "id": "<uuid>" }
+```
+
+---
+
 ### Webhooks
 
 With the Resend CLI, you can manage webhook endpoints so your app receives real-time event notifications.
@@ -1032,6 +1053,7 @@ Agents calling the CLI as a subprocess automatically get JSON output (non-TTY de
 - **Exit code:** `0` success, `1` error
 - **Errors:** Always include `message` and `code` fields
 - **Discovery:** `resend commands` prints the full command tree as JSON (subcommands, options, descriptions).
+- **Feedback:** `resend feedback --message "..."` sends feedback to the Resend team when something is broken, confusing, or missing.
 
 ### `resend commands`
 
