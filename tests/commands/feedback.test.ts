@@ -118,6 +118,7 @@ describe('feedback command', () => {
     ['not JSON', '{oops', 'invalid_json'],
     ['an array', '["a"]', 'invalid_metadata'],
     ['a string', '"text"', 'invalid_metadata'],
+    ['null', 'null', 'invalid_metadata'],
   ])('errors when --metadata is %s', async (_label, metadata, code) => {
     setNonInteractive();
     errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});

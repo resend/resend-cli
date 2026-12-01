@@ -14,7 +14,10 @@ function parseMetadata(
   raw: string | undefined,
   globalOpts: GlobalOpts,
 ): Record<string, unknown> {
-  const parsed = parseJsonFlag(raw, '--metadata', globalOpts) ?? {};
+  if (raw === undefined) {
+    return {};
+  }
+  const parsed = parseJsonFlag(raw, '--metadata', globalOpts);
   if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
     return outputError(
       {
