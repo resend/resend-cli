@@ -18,6 +18,7 @@ import { doctorCommand } from './commands/doctor';
 import { domainsCommand } from './commands/domains/index';
 import { emailsCommand } from './commands/emails/index';
 import { eventsCommand } from './commands/events/index';
+import { feedbackCommand } from './commands/feedback';
 import { inboxesCommand } from './commands/inboxes/index';
 import { logsCommand } from './commands/logs/index';
 import { oauthGrantsCommand } from './commands/oauth-grants/index';
@@ -161,6 +162,7 @@ ${pc.gray('Examples:')}
   .addCommand(logoutCommand)
   .addCommand(whoamiCommand)
   .addCommand(doctorCommand)
+  .addCommand(feedbackCommand)
   .addCommand(openCommand)
   .addCommand(docsCommand)
   .addCommand(updateCommand)
