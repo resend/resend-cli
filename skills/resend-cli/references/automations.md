@@ -181,6 +181,7 @@ Accepts an event ID.
 | `--contact-id <id>` | string | One of `--contact-id` or `--email` | Contact ID |
 | `--email <address>` | string | One of `--contact-id` or `--email` | Contact email |
 | `--payload <json>` | string | No | JSON payload matching the event schema |
+| `--idempotency-key <key>` | string | No | Deduplicate request |
 
 ---
 
