@@ -47,7 +47,7 @@
     "esbuild": "0.28.2",
     "esbuild-wasm": "0.28.2",
     "picocolors": "1.1.1",
-    "resend": "6.39.0"
+    "resend": "6.42.0"
   },
   "pkg": {
     "scripts": [
