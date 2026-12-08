@@ -68,6 +68,8 @@ Same optional flags as `create` (including `--react-email`, `--text-file`, and `
 |------|------|----------|-------------|
 | `--yes` | boolean | Yes (non-interactive) | Skip confirmation |
 
+Delete fails with a 409 (`delete_error`) while a published automation (enabled or draining) still sends the template. The error lists those automations. Remove the template from an enabled automation's send steps or stop it, wait for a draining one's runs to finish, then try again.
+
 ---
 
 ## templates open

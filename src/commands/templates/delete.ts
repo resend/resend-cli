@@ -18,6 +18,8 @@ export const deleteTemplateCommand = new Command('delete')
     buildHelpText({
       context: `Warning: Deleting a template is permanent and cannot be undone.
 
+Delete fails with a 409 while a published automation (enabled or draining) still sends the template. The error lists those automations. Remove the template from an enabled automation's send steps or stop it, wait for a draining one's runs to finish, then try again.
+
 Non-interactive: --yes is required to confirm deletion when stdin/stdout is not a TTY.`,
       output: `  {"object":"template","id":"<uuid>","deleted":true}`,
       errorCodes: ['auth_error', 'confirmation_required', 'delete_error'],
