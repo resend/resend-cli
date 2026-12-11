@@ -44,6 +44,16 @@ Returns full domain with `records[]`, `status` (`not_started`|`pending`|`verifie
 
 ---
 
+## domains connect-link
+
+Get one-click Domain Connect links. Each link opens the domain's DNS provider, where the owner approves the records Resend needs.
+
+**Argument:** `<id>` — Domain ID
+
+**Output:** `{"object":"connect_link","supported":true,"dns_provider":"...","links":[{"purpose":"mail"|"tracking","url":"..."}]}`, or `{"object":"connect_link","supported":false}` when the DNS provider doesn't support Domain Connect. Then add the records from `domains get` by hand.
+
+---
+
 ## domains verify
 
 Trigger async DNS verification.
