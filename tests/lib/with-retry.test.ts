@@ -110,6 +110,20 @@ describe('withRetry', () => {
     expect(call).toHaveBeenCalledTimes(2);
   });
 
+  it('returns the error when retry-after is longer than 60 seconds', async () => {
+    const rateLimitError = {
+      data: null,
+      error: { message: 'Too many rechecks.', name: 'rate_limit_exceeded' },
+      headers: { 'retry-after': '3600' },
+    };
+    const call = vi.fn().mockResolvedValue(rateLimitError);
+
+    const result = await withRetry(call);
+
+    expect(result).toEqual(rateLimitError);
+    expect(call).toHaveBeenCalledTimes(1);
+  });
+
   it('uses retry-after header with HTTP-date value', async () => {
     vi.useFakeTimers({ now: new Date('2026-04-14T12:00:00Z') });
 

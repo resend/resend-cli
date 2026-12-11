@@ -23,6 +23,7 @@ import { inboxesCommand } from './commands/inboxes/index';
 import { logsCommand } from './commands/logs/index';
 import { oauthGrantsCommand } from './commands/oauth-grants/index';
 import { openCommand } from './commands/open';
+import { securityChecksCommand } from './commands/security-checks/index';
 import { segmentsCommand } from './commands/segments/index';
 import { suppressionsCommand } from './commands/suppressions/index';
 import { templatesCommand } from './commands/templates/index';
@@ -158,6 +159,7 @@ ${pc.gray('Examples:')}
   .addCommand(apiKeysCommand)
   .addCommand(webhooksCommand)
   .addCommand(oauthGrantsCommand)
+  .addCommand(securityChecksCommand)
   .addCommand(authCommand)
   .addCommand(logoutCommand)
   .addCommand(whoamiCommand)
