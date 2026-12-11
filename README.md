@@ -474,7 +474,7 @@ With the Resend CLI, you can manage the domains you send and receive email from.
 
 Gets one-click Domain Connect links for a domain. Each link opens the domain's DNS provider, where the owner approves the records Resend needs. The `purpose` of a link is `mail` or `tracking`.
 
-When the DNS provider doesn't support Domain Connect, the output is `{"object":"connect_link","supported":false}`. Add the records from `resend domains get <id>` by hand.
+When the DNS provider doesn't support Domain Connect, the command says so and points to `resend domains get <id>`, whose records you add by hand. With `--json`, the output is `{"object":"connect_link","supported":false}`.
 
 Omit the ID in a terminal to pick from a list.
 
