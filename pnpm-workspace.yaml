@@ -9,3 +9,6 @@ minimumReleaseAgeExclude:
 trustPolicy: no-downgrade
 trustPolicyExclude:
   - '@vercel/detect-agent@1.2.7'
+
+overrides:
+  vite: ^6.4.6
