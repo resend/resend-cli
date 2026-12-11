@@ -10,6 +10,7 @@ type SdkResponse<T> = {
 
 const DEFAULT_RETRY_DELAYS: readonly number[] = [1, 2, 4];
 const MAX_RETRIES = DEFAULT_RETRY_DELAYS.length;
+const MAX_RETRY_AFTER_SECONDS = 60;
 
 const TRANSIENT_ERROR_NAMES: ReadonlySet<string> = new Set([
   'internal_server_error',
@@ -85,6 +86,9 @@ const withRetry = async <T>(
   ) {
     const delay =
       parseRetryDelay(response.headers) ?? DEFAULT_RETRY_DELAYS[attempt];
+    if (delay > MAX_RETRY_AFTER_SECONDS) {
+      return response;
+    }
     options?.onRetry?.(attempt, delay, response.error.name ?? '');
     await sleep(delay * 1000);
     return withRetry(call, options, attempt + 1);
