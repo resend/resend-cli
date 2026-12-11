@@ -976,6 +976,54 @@ resend inboxes agent update <inbox-id> --actions draft_reply add_labels archive
 
 ---
 
+### Security checks
+
+Security checks is in beta. Turn it on for your team in [Settings > Labs](https://resend.com/settings/labs). Teams without it get a `not_found` error.
+
+Resend checks your team's members, MFA, API keys, authorized apps and SDK versions. Each check passes, fails, or is `unknown` when it has no result yet.
+
+#### Subcommands
+
+- `list`
+- `get`
+- `recheck`
+
+#### Aliases
+
+- `security-checks ls` → `list`
+
+---
+
+#### **`resend security-checks list`**
+
+Lists every security check with its status, severity and finding count.
+
+Running `resend security-checks` with no subcommand runs `list`.
+
+```bash
+resend security-checks list
+resend security-checks list --json
+```
+
+#### **`resend security-checks get`**
+
+Gets one check with its criteria and findings. `findings` lists at most 100 items and never lists members. `finding_count` counts all of them.
+
+```bash
+resend security-checks get api_keys.recently_used
+resend security-checks get sdks.up_to_date --json
+```
+
+#### **`resend security-checks recheck`**
+
+Runs every check again, in the background. Results are usually ready within a minute: run `list` until `evaluated_at` changes. Too many rechecks return `rate_limit_exceeded`.
+
+```bash
+resend security-checks recheck
+```
+
+---
+
 ## Global options
 
 These flags work on every command and are passed before the subcommand:
