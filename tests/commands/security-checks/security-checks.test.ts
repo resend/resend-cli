@@ -10,6 +10,7 @@ import {
 import { getSecurityCheckCommand } from '../../../src/commands/security-checks/get';
 import { listSecurityChecksCommand } from '../../../src/commands/security-checks/list';
 import { recheckSecurityChecksCommand } from '../../../src/commands/security-checks/recheck';
+import { renderFindingsTable } from '../../../src/commands/security-checks/utils';
 import {
   captureTestEnv,
   expectExit1,
@@ -168,5 +169,25 @@ describe('security-checks commands', () => {
 
     const output = errorSpy.mock.calls.map((c) => c[0]).join(' ');
     expect(output).toContain('recheck_error');
+  });
+
+  it('shows the latest version, key names and caller count of an SDK finding', () => {
+    const output = renderFindingsTable({
+      ...check,
+      findings: [
+        {
+          object: 'sdk_version',
+          id: 'resend-node@6.1.0',
+          name: 'resend-node 6.1.0',
+          latest_version: '6.43.2',
+          api_key_names: ['Production', 'Staging'],
+          caller_count: 3,
+        },
+      ],
+    });
+
+    expect(output).toContain(
+      'latest 6.43.2; keys Production, Staging; callers 3',
+    );
   });
 });

@@ -2,6 +2,11 @@ import type { SecurityCheck } from 'resend';
 import type { PickerConfig } from '../../lib/prompts';
 import { renderTable } from '../../lib/table';
 
+type SdkVersionFinding = Extract<
+  SecurityCheck['findings'][number],
+  { object: 'sdk_version' }
+>;
+
 export const BETA_CONTEXT = `Security checks is in beta. Turn it on for your team in Settings > Labs
 (https://resend.com/settings/labs). Teams without it get a not_found error.`;
 
@@ -33,9 +38,19 @@ export function renderFindingsTable(check: SecurityCheck): string {
     finding.object,
     finding.name,
     finding.id,
-    finding.object === 'sdk_version' && finding.latest_version
-      ? `latest ${finding.latest_version}`
-      : '',
+    finding.object === 'sdk_version' ? sdkVersionDetail(finding) : '',
   ]);
   return renderTable(['Type', 'Name', 'ID', 'Detail'], rows, '(none listed)');
+}
+
+function sdkVersionDetail(finding: SdkVersionFinding): string {
+  return [
+    finding.latest_version ? `latest ${finding.latest_version}` : '',
+    finding.api_key_names?.length
+      ? `keys ${finding.api_key_names.join(', ')}`
+      : '',
+    finding.caller_count != null ? `callers ${finding.caller_count}` : '',
+  ]
+    .filter(Boolean)
+    .join('; ');
 }

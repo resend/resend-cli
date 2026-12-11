@@ -10,7 +10,6 @@ type SdkResponse<T> = {
 
 const DEFAULT_RETRY_DELAYS: readonly number[] = [1, 2, 4];
 const MAX_RETRIES = DEFAULT_RETRY_DELAYS.length;
-// ADR: a longer Retry-After is a quota window, such as the hourly recheck limit, so waiting would hang the command.
 const MAX_RETRY_AFTER_SECONDS = 60;
 
 const TRANSIENT_ERROR_NAMES: ReadonlySet<string> = new Set([

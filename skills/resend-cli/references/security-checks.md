@@ -30,6 +30,6 @@ Retrieve one security check with its findings.
 
 Run every check again, in the background. Changes no settings. No flags.
 
-Results are usually ready within a minute: run `security-checks list` until `evaluated_at` changes. A run in the last 15 seconds starts no new run. Too many rechecks return `rate_limit_exceeded` with error code `recheck_error`.
+Results are usually ready within a minute: run `security-checks list` until `evaluated_at` changes. A run in the last 15 seconds starts no new run. Too many rechecks fail with `recheck_error`.
 
 **Output:** `{"object":"security_check_recheck"}`

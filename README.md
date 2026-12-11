@@ -1016,7 +1016,7 @@ resend security-checks get sdks.up_to_date --json
 
 #### **`resend security-checks recheck`**
 
-Runs every check again, in the background. Results are usually ready within a minute: run `list` until `evaluated_at` changes. Too many rechecks return `rate_limit_exceeded`.
+Runs every check again, in the background. Results are usually ready within a minute: run `list` until `evaluated_at` changes. A run in the last 15 seconds starts no new run. Too many rechecks fail with `recheck_error`.
 
 ```bash
 resend security-checks recheck
