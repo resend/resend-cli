@@ -16,6 +16,10 @@ export const sendEventCommand = new Command('send')
     'Contact email (mutually exclusive with --contact-id)',
   )
   .option('--payload <json>', 'Event payload as JSON string')
+  .option(
+    '--idempotency-key <key>',
+    'Deduplicate this send request using this key',
+  )
   .addHelpText(
     'after',
     buildHelpText({
@@ -113,7 +117,13 @@ Payload:
     await runWrite(
       {
         loading: 'Sending event...',
-        sdkCall: (resend) => resend.events.send(sdkPayload),
+        sdkCall: (resend) =>
+          resend.events.send(
+            sdkPayload,
+            opts.idempotencyKey
+              ? { idempotencyKey: opts.idempotencyKey }
+              : undefined,
+          ),
         errorCode: 'send_error',
         successMsg: `Event sent: ${event}`,
       },
