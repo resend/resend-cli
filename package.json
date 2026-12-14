@@ -1,6 +1,6 @@
 {
   "name": "resend-cli",
-  "version": "2.31.0",
+  "version": "2.32.0-preview-security-checks.0",
   "description": "The official CLI for Resend",
   "license": "MIT",
   "repository": {
@@ -47,7 +47,7 @@
     "esbuild": "0.28.2",
     "esbuild-wasm": "0.28.2",
     "picocolors": "1.1.1",
-    "resend": "6.39.0"
+    "resend": "6.43.2-preview-security-checks.0"
   },
   "pkg": {
     "scripts": [
