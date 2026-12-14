@@ -447,6 +447,44 @@ The CLI version and the detected AI agent are added to the metadata automaticall
 
 ---
 
+### Domains
+
+With the Resend CLI, you can manage the domains you send and receive email from.
+
+#### Subcommands
+
+- `list`
+- `create`
+- `get`
+- `connect-link`
+- `verify`
+- `update`
+- `delete`
+- `claim` (`create`, `get`, `verify`)
+- `forge` (`enable`)
+
+#### Aliases
+
+- `domains ls` → `list`
+- `domains rm` → `delete`
+
+---
+
+#### **`resend domains connect-link`**
+
+Gets one-click Domain Connect links for a domain. Each link opens the domain's DNS provider, where the owner approves the records Resend needs. The `purpose` of a link is `mail` or `tracking`.
+
+When the DNS provider doesn't support Domain Connect, the command says so and points to `resend domains get <id>`, whose records you add by hand. With `--json`, the output is `{"object":"connect_link","supported":false}`.
+
+Omit the ID in a terminal to pick from a list.
+
+```bash
+resend domains connect-link 4dd369bc-aa82-4ff3-97de-514ae3000ee0
+resend domains connect-link 4dd369bc-aa82-4ff3-97de-514ae3000ee0 --json
+```
+
+---
+
 ### Webhooks
 
 With the Resend CLI, you can manage webhook endpoints so your app receives real-time event notifications.
