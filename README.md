@@ -74,7 +74,7 @@ Use this when you want to change the CLI and run your build locally.
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org) 20+
+- [Node.js](https://nodejs.org) 22.12+
 
 ### Setup
 
