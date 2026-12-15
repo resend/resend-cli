@@ -162,6 +162,7 @@ resend broadcasts send <broadcast-id> --scheduled-at "in 2 hours"
 ```bash
 # Create webhook for email delivery events.
 # Pipe the signing secret into your app's secret store, never to the terminal.
+# This example uses GitHub Actions secrets. Use the store the user picks.
 resend webhooks create \
   --endpoint https://yourapp.com/webhooks/resend \
   --events email.delivered email.bounced email.complained \

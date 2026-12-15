@@ -120,7 +120,7 @@ Auth resolves: `RESEND_API_KEY` env > config file (`resend login --key` or `rese
 - Never echo or print an API key back to the user or into output.
 - Never print a returned `token` or `signing_secret`. `api-keys create` returns a `token`. `webhooks create`, `webhooks get` and `webhooks rotate-signing-secret` return a `signing_secret`. Pipe the value straight into the user's secret store, and keep only the `id`. Ask the user which store to use. For example, a GitHub Actions secret:
   ```bash
-  resend api-keys create --name ci -q | jq -r .token | gh secret set RESEND_API_KEY
+  resend api-keys create --name ci --permission sending_access -q | jq -r .token | gh secret set RESEND_API_KEY
   ```
 
 ## Global Flags
