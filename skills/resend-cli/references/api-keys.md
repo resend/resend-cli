@@ -20,7 +20,7 @@ List all API keys (IDs, names, `created_at`, and `last_used_at` — tokens never
 | `--permission <perm>` | string | No | `full_access` (default) \| `sending_access` |
 | `--domain-id <id>` | string | No | Restrict `sending_access` to one domain |
 
-**Output:** `{"id":"...","token":"re_..."}` — token shown once only.
+**Output:** `{"id":"...","token":"re_..."}`. The API returns the token only once. Pipe it into the user's secret store, never print it, and keep only the `id`.
 
 ---
 

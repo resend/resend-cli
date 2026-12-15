@@ -13,7 +13,7 @@ metadata:
   author: resend
   # Skill version is independent from the CLI/package.json version —
   # bump it on skill content changes, not CLI releases.
-  version: "2.28.0"
+  version: "2.28.1"
   homepage: https://resend.com/docs/cli-agents
   source: https://github.com/resend/resend-cli
   openclaw:
@@ -57,7 +57,6 @@ references:
   - references/templates.md
   - references/topics.md
   - references/logs.md
-  - references/careers.md
   - references/suppressions.md
   - references/inboxes.md
   - references/webhooks.md
@@ -119,6 +118,10 @@ Auth resolves: `RESEND_API_KEY` env > config file (`resend login --key` or `rese
 **Credential safety:**
 - Never write a literal API key into a command, script, or file — it ends up in shell history, logs, and transcripts. Reference the environment (`"$RESEND_API_KEY"`) or use a stored profile (`resend login`).
 - Never echo or print an API key back to the user or into output.
+- Never print a returned `token` or `signing_secret`. `api-keys create` returns a `token`. `webhooks create`, `webhooks get` and `webhooks rotate-signing-secret` return a `signing_secret`. Pipe the value straight into the user's secret store, and keep only the `id`. Ask the user which store to use. For example, a GitHub Actions secret:
+  ```bash
+  resend api-keys create --name ci -q | jq -r .token | gh secret set RESEND_API_KEY
+  ```
 
 ## Global Flags
 
@@ -137,7 +140,6 @@ Auth resolves: `RESEND_API_KEY` env > config file (`resend login --key` or `rese
 | `domains` | create, verify, get, connect-link, claim, forge, update, delete, list |
 | `logs` | list, get, open |
 | `usage` | Show account-level usage and quota limits (emails, contacts, segments, broadcasts, AI credits, automation runs, domains, rate limit) |
-| `careers` | list, apply — browse open positions at Resend and apply |
 | `suppressions` _(beta)_ | list, add, get, delete, batch — requires account enrollment |
 | `inboxes` | create, list, get, update, delete, threads (list, search, get, update, delete), threads labels (add, set, remove), threads emails (list, get, reply, forward), labels (list, create, update, delete), drafts (list, create, get, update, delete, send), agent (get, update) |
 | `api-keys` | create, list, update, delete |
@@ -163,7 +165,7 @@ Read the matching reference file for detailed flags and output shapes.
 | # | Mistake | Fix |
 |---|---------|-----|
 | 1 | **Forgetting `--yes` on delete commands** | All `delete`/`rm` subcommands require `--yes` in non-interactive mode — otherwise the CLI exits with an error |
-| 2 | **Losing the webhook `signing_secret`** | `webhooks create` returns it, and `webhooks get` returns it again. Use `webhooks rotate-signing-secret` if it leaked |
+| 2 | **Losing the webhook `signing_secret`** | Pipe it from `webhooks create` into the user's secret store (see Credential safety). `webhooks get` returns it again. Use `webhooks rotate-signing-secret` if it leaked |
 | 3 | **Omitting `--quiet` in CI** | Without `-q`, spinners and status text still go to stderr (not stdout). Use `-q` for JSON on stdout with no spinner noise on stderr |
 | 4 | **Passing `--scheduled-at` as a flag to batch** | There is no `--scheduled-at` flag on `emails batch` — set `scheduled_at` per-email in the JSON file instead |
 | 5 | **Expecting `domains list` to include DNS records** | List returns summaries only — use `domains get <id>` for the full `records[]` array |
@@ -225,7 +227,6 @@ resend doctor -q
 - **Defining contact properties** → [references/contact-properties.md](references/contact-properties.md)
 - **Working with templates** → [references/templates.md](references/templates.md)
 - **Viewing API request logs** → [references/logs.md](references/logs.md)
-- **Browsing or applying to jobs at Resend** → [references/careers.md](references/careers.md)
 - **Managing the suppression list** (beta) → [references/suppressions.md](references/suppressions.md)
 - **Managing inboxes and received email** → [references/inboxes.md](references/inboxes.md)
 - **Creating automations or sending events** → [references/automations.md](references/automations.md)
