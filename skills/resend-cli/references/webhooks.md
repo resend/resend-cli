@@ -29,7 +29,7 @@ Detailed flag specifications for `resend webhooks` commands.
 - Topic: `topic.created`, `topic.updated`, `topic.deleted`
 - Inbox: `inbox.created`, `inbox.updated`, `inbox.deleted`, `inbox.thread.created`, `inbox.email.received`, `inbox.email.sent`, `inbox.thread.folder.updated`, `inbox.thread.assigned`, `inbox.thread.unassigned`, `inbox.thread.labels.updated`, `inbox.draft.created`, `inbox.draft.updated`, `inbox.draft.sent`, `inbox.draft.deleted`
 
-**Output includes `signing_secret`.** `webhooks get` returns it again.
+**Output includes `signing_secret`.** Pipe it into the user's secret store and never print it. `webhooks get` returns it again.
 
 ---
 
@@ -37,7 +37,7 @@ Detailed flag specifications for `resend webhooks` commands.
 
 **Argument:** `<id>` — Webhook ID
 
-Returns the webhook including its `signing_secret`.
+Returns the webhook and its `signing_secret`. Never print the secret. Select the fields you need with `jq`, or pipe the secret into the user's secret store.
 
 ---
 
@@ -71,7 +71,7 @@ Generates a new signing secret. For 24 hours, payloads are signed with both the
 new and the previous secret, so either one verifies them. After that, only the
 new secret does.
 
-Returns `{"object":"webhook","id":"<uuid>","signing_secret":"whsec_..."}`.
+Returns `{"object":"webhook","id":"<uuid>","signing_secret":"whsec_..."}`. Pipe the new secret into the user's secret store and never print it.
 
 ---
 
