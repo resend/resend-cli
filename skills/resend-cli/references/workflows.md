@@ -186,18 +186,23 @@ resend webhooks update <webhook-id> --status enabled
 # Change subscribed events (replaces entire list)
 resend webhooks update <webhook-id> --events email.delivered email.bounced
 
-# Local development listener (requires a tunnel like ngrok)
-resend webhooks listen --url https://example.ngrok-free.app
+# Local development listener (requires a tunnel like ngrok).
+# --json prints events as JSON lines and no banner, so the signing secret stays out of output.
+resend webhooks listen --url https://example.ngrok-free.app --json
 
-# Forward events to your local app
+# Forward events to your local app.
+# With --json, the app never gets the temporary signing secret. If it must verify
+# signatures, ask the user to run this without --json in their own terminal.
 resend webhooks listen \
   --url https://example.ngrok-free.app \
-  --forward-to localhost:3000/webhook
+  --forward-to localhost:3000/webhook \
+  --json
 
 # Listen for specific events only
 resend webhooks listen \
   --url https://example.ngrok-free.app \
-  --events email.delivered email.bounced
+  --events email.delivered email.bounced \
+  --json
 ```
 
 ---
