@@ -141,6 +141,17 @@ Returns `{"object":"automation_run","id":"<run-id>","status":"cancelled"}`.
 
 ---
 
+## automations runs retry
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--automation-id <id>` | string | Yes | Automation ID |
+| `--run-id <id>` | string | Yes | Run ID |
+
+Retries a run that failed or stopped because the team was over its run quota. A failed run starts again as a new run with a new ID. An over-quota run resumes under the same ID. Returns `{"object":"automation_run","id":"<run-id>"}`.
+
+---
+
 ## events list
 
 | Flag | Type | Default | Description |

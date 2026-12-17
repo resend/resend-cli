@@ -38,6 +38,7 @@ Lifecycle:
         'resend automations runs <automation-id>',
         'resend automations runs get --automation-id <id> --run-id <id>',
         'resend automations runs cancel --automation-id <id> --run-id <id>',
+        'resend automations runs retry --automation-id <id> --run-id <id>',
         'resend automations open <id>',
       ],
     }),
