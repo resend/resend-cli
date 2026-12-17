@@ -126,6 +126,17 @@ Returns the full run object including step-level execution details.
 
 ---
 
+## automations runs cancel
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--automation-id <id>` | string | Yes | Automation ID |
+| `--run-id <id>` | string | Yes | Run ID |
+
+Cancels a single run and skips its remaining steps. Emails the run already sent stay sent, and the automation stays enabled. Only `running` or `quota_exceeded` runs can be cancelled; use `automations stop` to disable the automation and cancel all of its runs.
+
+---
+
 ## events list
 
 | Flag | Type | Default | Description |
