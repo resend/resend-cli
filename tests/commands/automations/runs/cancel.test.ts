@@ -135,10 +135,7 @@ describe('automations runs cancel command', () => {
   it('errors with cancel_error when the SDK returns an error', async () => {
     setNonInteractive();
     mockCancel.mockResolvedValueOnce(
-      mockSdkError(
-        'Only running or quota_exceeded runs can be cancelled',
-        'validation_error',
-      ),
+      mockSdkError('Run cannot be cancelled', 'validation_error'),
     );
     errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     stderrSpy = vi

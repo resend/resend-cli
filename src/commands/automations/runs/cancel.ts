@@ -13,9 +13,11 @@ export const cancelAutomationRunCommand = new Command('cancel')
     buildHelpText({
       context: `Cancelling a run skips its remaining steps. Emails the run already sent stay sent,
 and the automation stays enabled. To disable the automation and cancel all of its
-runs, use "resend automations stop" instead.
+runs in progress, use "resend automations stop" instead.
 
-Only running or quota_exceeded runs can be cancelled.`,
+You can cancel a run that's running or quota_exceeded. Cancelling a run that's
+completed, failed, or skipped fails with cancel_error. Cancelling a run that's
+already cancelled succeeds and changes nothing.`,
       output:
         '  {"object":"automation_run","id":"<run-id>","status":"cancelled"}',
       errorCodes: [

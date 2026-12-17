@@ -133,7 +133,11 @@ Returns the full run object including step-level execution details.
 | `--automation-id <id>` | string | Yes | Automation ID |
 | `--run-id <id>` | string | Yes | Run ID |
 
-Cancels a single run and skips its remaining steps. Emails the run already sent stay sent, and the automation stays enabled. Only `running` or `quota_exceeded` runs can be cancelled; use `automations stop` to disable the automation and cancel all of its runs.
+Cancels a single run and skips its remaining steps. Emails the run already sent stay sent, and the automation stays enabled. To disable the automation and cancel all of its runs in progress, use `automations stop` instead.
+
+You can cancel a run that's `running` or `quota_exceeded`. Cancelling a run that's `completed`, `failed`, or `skipped` fails with `cancel_error`. Cancelling a run that's already cancelled succeeds and changes nothing.
+
+Returns `{"object":"automation_run","id":"<run-id>","status":"cancelled"}`.
 
 ---
 
