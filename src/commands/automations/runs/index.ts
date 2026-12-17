@@ -1,5 +1,6 @@
 import { Command } from '@commander-js/extra-typings';
 import { buildHelpText } from '../../../lib/help-text';
+import { cancelAutomationRunCommand } from './cancel';
 import { getAutomationRunCommand } from './get';
 import { listAutomationRunsCommand } from './list';
 
@@ -16,8 +17,10 @@ Run status values: running | completed | failed | cancelled | quota_exceeded | s
         'resend automations runs <automation-id>',
         'resend automations runs list <automation-id> --limit 25',
         'resend automations runs get --automation-id <id> --run-id <id>',
+        'resend automations runs cancel --automation-id <id> --run-id <id>',
       ],
     }),
   )
   .addCommand(listAutomationRunsCommand, { isDefault: true })
-  .addCommand(getAutomationRunCommand);
+  .addCommand(getAutomationRunCommand)
+  .addCommand(cancelAutomationRunCommand);
