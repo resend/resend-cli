@@ -5,14 +5,19 @@ import { buildHelpText } from '../../../lib/help-text';
 import { requireText } from '../../../lib/prompts';
 
 export const retryAutomationRunCommand = new Command('retry')
-  .description('Retry a failed or over-quota automation run')
+  .description('Retry an automation run')
   .option('--automation-id <id>', 'Automation ID')
   .option('--run-id <id>', 'Run ID')
   .addHelpText(
     'after',
     buildHelpText({
-      context: `A run that failed starts again as a new run with a new ID.
-A run that stopped because the team was over its run quota resumes under the same ID.`,
+      context: `A quota_exceeded run resumes and keeps its ID. A failed run is retried as a new run
+with a new ID, and the failed run stays failed. A retry can send emails.
+
+Only quota_exceeded runs, and runs that failed with an internal error in the last
+30 days, can be retried. The automation must be enabled, and test runs can't be
+retried. If the plan is over its automation run limit, the retry fails until the
+plan has runs left.`,
       output: '  {"object":"automation_run","id":"<run-id>"}',
       errorCodes: [
         'auth_error',

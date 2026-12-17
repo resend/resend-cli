@@ -45,7 +45,10 @@ function setInteractive() {
 
 describe('automations runs retry command', () => {
   const restoreEnv = captureTestEnv();
+  let spies: ReturnType<typeof setupOutputSpies> | undefined;
+  let logSpy: MockInstance | undefined;
   let errorSpy: MockInstance | undefined;
+  let stderrSpy: MockInstance | undefined;
   let exitSpy: MockInstance | undefined;
 
   beforeEach(() => {
@@ -55,14 +58,21 @@ describe('automations runs retry command', () => {
 
   afterEach(() => {
     restoreEnv();
+    spies?.logSpy.mockRestore();
+    spies?.stderrSpy.mockRestore();
+    logSpy?.mockRestore();
     errorSpy?.mockRestore();
+    stderrSpy?.mockRestore();
     exitSpy?.mockRestore();
+    spies = undefined;
+    logSpy = undefined;
     errorSpy = undefined;
+    stderrSpy = undefined;
     exitSpy = undefined;
   });
 
-  it('passes the automation and run ids to the SDK', async () => {
-    setupOutputSpies();
+  it('retries the run with the automation and run ids', async () => {
+    spies = setupOutputSpies();
 
     await retryAutomationRunCommand.parseAsync(
       ['--automation-id', 'auto-1', '--run-id', 'run-1'],
@@ -75,8 +85,8 @@ describe('automations runs retry command', () => {
     });
   });
 
-  it('outputs the returned run as JSON when non-interactive', async () => {
-    const spies = setupOutputSpies();
+  it('outputs the retried run as JSON when non-interactive', async () => {
+    spies = setupOutputSpies();
 
     await retryAutomationRunCommand.parseAsync(
       ['--automation-id', 'auto-1', '--run-id', 'run-1'],
@@ -87,10 +97,12 @@ describe('automations runs retry command', () => {
     expect(parsed).toEqual({ object: 'automation_run', id: 'run-2' });
   });
 
-  it('says a new run started when the returned id differs', async () => {
+  it('says the run was retried as a new run when the returned id differs', async () => {
     setInteractive();
-    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
-    vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
+    logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    stderrSpy = vi
+      .spyOn(process.stderr, 'write')
+      .mockImplementation(() => true);
 
     await retryAutomationRunCommand.parseAsync(
       ['--automation-id', 'auto-1', '--run-id', 'run-1'],
@@ -98,7 +110,6 @@ describe('automations runs retry command', () => {
     );
 
     const output = logSpy.mock.calls.map((c) => c[0]).join('\n');
-    logSpy.mockRestore();
     expect(output).toContain('Retried as a new run: run-2');
   });
 
@@ -108,8 +119,10 @@ describe('automations runs retry command', () => {
       error: null,
     });
     setInteractive();
-    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
-    vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
+    logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    stderrSpy = vi
+      .spyOn(process.stderr, 'write')
+      .mockImplementation(() => true);
 
     await retryAutomationRunCommand.parseAsync(
       ['--automation-id', 'auto-1', '--run-id', 'run-1'],
@@ -117,36 +130,73 @@ describe('automations runs retry command', () => {
     );
 
     const output = logSpy.mock.calls.map((c) => c[0]).join('\n');
-    logSpy.mockRestore();
     expect(output).toContain('Run resumed: run-1');
   });
 
-  it.each([
-    [['--run-id', 'run-1'], 'missing_automation_id'],
-    [['--automation-id', 'auto-1'], 'missing_run_id'],
-  ])('errors when a flag is missing (%j)', async (args, code) => {
+  it('errors with missing_automation_id when --automation-id is absent', async () => {
     setNonInteractive();
     errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     exitSpy = mockExitThrow();
 
     await expectExit1(() =>
-      retryAutomationRunCommand.parseAsync(args, { from: 'user' }),
+      retryAutomationRunCommand.parseAsync(['--run-id', 'run-1'], {
+        from: 'user',
+      }),
     );
 
-    expect(errorSpy.mock.calls.map((c) => c[0]).join(' ')).toContain(code);
+    const output = errorSpy.mock.calls.map((c) => c[0]).join(' ');
+    expect(output).toContain('missing_automation_id');
     expect(mockRetry).not.toHaveBeenCalled();
   });
 
-  it('errors with retry_error when the run cannot be retried', async () => {
+  it('errors with missing_run_id when --run-id is absent', async () => {
     setNonInteractive();
     errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     exitSpy = mockExitThrow();
-    mockRetry.mockResolvedValueOnce(
-      mockSdkError(
-        'This run was already retried.',
-        'validation_error',
-      ) as never,
+
+    await expectExit1(() =>
+      retryAutomationRunCommand.parseAsync(['--automation-id', 'auto-1'], {
+        from: 'user',
+      }),
     );
+
+    const output = errorSpy.mock.calls.map((c) => c[0]).join(' ');
+    expect(output).toContain('missing_run_id');
+    expect(mockRetry).not.toHaveBeenCalled();
+  });
+
+  it('errors with auth_error when no API key', async () => {
+    setNonInteractive();
+    delete process.env.RESEND_API_KEY;
+    process.env.XDG_CONFIG_HOME = '/tmp/nonexistent-resend';
+    errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    exitSpy = mockExitThrow();
+
+    await expectExit1(() =>
+      retryAutomationRunCommand.parseAsync(
+        ['--automation-id', 'auto-1', '--run-id', 'run-1'],
+        { from: 'user' },
+      ),
+    );
+
+    const output = errorSpy.mock.calls.map((c) => c[0]).join(' ');
+    expect(output).toContain('auth_error');
+  });
+
+  it.each([
+    ['validation_error', 'This run was already retried.'],
+    [
+      'run_quota_exceeded',
+      "You have reached your plan's automation run limit.",
+    ],
+  ])('errors with retry_error when the API returns %s', async (name, message) => {
+    setNonInteractive();
+    mockRetry.mockResolvedValueOnce(mockSdkError(message, name));
+    errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    stderrSpy = vi
+      .spyOn(process.stderr, 'write')
+      .mockImplementation(() => true);
+    exitSpy = mockExitThrow();
 
     await expectExit1(() =>
       retryAutomationRunCommand.parseAsync(
@@ -157,6 +207,7 @@ describe('automations runs retry command', () => {
 
     const output = errorSpy.mock.calls.map((c) => c[0]).join(' ');
     expect(output).toContain('retry_error');
-    expect(output).toContain('This run was already retried.');
+    expect(output).toContain(message);
+    expect(mockRetry).toHaveBeenCalledTimes(1);
   });
 });

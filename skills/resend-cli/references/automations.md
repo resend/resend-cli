@@ -148,7 +148,7 @@ Returns `{"object":"automation_run","id":"<run-id>","status":"cancelled"}`.
 | `--automation-id <id>` | string | Yes | Automation ID |
 | `--run-id <id>` | string | Yes | Run ID |
 
-Retries a run that failed or stopped because the team was over its run quota. A failed run starts again as a new run with a new ID. An over-quota run resumes under the same ID. Returns `{"object":"automation_run","id":"<run-id>"}`.
+Retries a `quota_exceeded` run, or a run that failed with an internal error in the last 30 days. A `quota_exceeded` run resumes and keeps its ID. A `failed` run is retried as a new run with a new ID, and the failed run stays `failed`. A retry can send emails. The automation must be enabled, and test runs can't be retried. If the plan is over its automation run limit, the retry fails until the plan has runs left. Returns `{"object":"automation_run","id":"<run-id>"}`.
 
 ---
 
