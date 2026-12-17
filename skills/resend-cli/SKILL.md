@@ -13,7 +13,7 @@ metadata:
   author: resend
   # Skill version is independent from the CLI/package.json version —
   # bump it on skill content changes, not CLI releases.
-  version: "2.28.1"
+  version: "2.28.2"
   homepage: https://resend.com/docs/cli-agents
   source: https://github.com/resend/resend-cli
   openclaw:
@@ -122,6 +122,7 @@ Auth resolves: `RESEND_API_KEY` env > config file (`resend login --key` or `rese
   ```bash
   resend api-keys create --name ci --permission sending_access -q | jq -r .token | gh secret set RESEND_API_KEY
   ```
+- Run `webhooks listen` with `--json`. In an interactive terminal, its banner shows the temporary signing secret. With `--json` there is no banner. If the user's `--forward-to` app needs that secret, ask the user to run `listen` in their own terminal.
 
 ## Global Flags
 
@@ -165,7 +166,7 @@ Read the matching reference file for detailed flags and output shapes.
 | # | Mistake | Fix |
 |---|---------|-----|
 | 1 | **Forgetting `--yes` on delete commands** | All `delete`/`rm` subcommands require `--yes` in non-interactive mode — otherwise the CLI exits with an error |
-| 2 | **Losing the webhook `signing_secret`** | Pipe it from `webhooks create` into the user's secret store (see Credential safety). `webhooks get` returns it again. Use `webhooks rotate-signing-secret` if it leaked |
+| 2 | **Losing the webhook `signing_secret`** | Pipe it from `webhooks create` into the user's secret store (see Credential safety). If it is lost or leaked, run `webhooks rotate-signing-secret` and pipe the new one the same way |
 | 3 | **Omitting `--quiet` in CI** | Without `-q`, spinners and status text still go to stderr (not stdout). Use `-q` for JSON on stdout with no spinner noise on stderr |
 | 4 | **Passing `--scheduled-at` as a flag to batch** | There is no `--scheduled-at` flag on `emails batch` — set `scheduled_at` per-email in the JSON file instead |
 | 5 | **Expecting `domains list` to include DNS records** | List returns summaries only — use `domains get <id>` for the full `records[]` array |
