@@ -29,7 +29,7 @@ Detailed flag specifications for `resend webhooks` commands.
 - Topic: `topic.created`, `topic.updated`, `topic.deleted`
 - Inbox: `inbox.created`, `inbox.updated`, `inbox.deleted`, `inbox.thread.created`, `inbox.email.received`, `inbox.email.sent`, `inbox.thread.folder.updated`, `inbox.thread.assigned`, `inbox.thread.unassigned`, `inbox.thread.labels.updated`, `inbox.draft.created`, `inbox.draft.updated`, `inbox.draft.sent`, `inbox.draft.deleted`
 
-**Output includes `signing_secret`.** Pipe it into the user's secret store and never print it. If it is lost, rotate it with `webhooks rotate-signing-secret`, not `webhooks get`. Within 24 hours, replace it in every environment that verifies payloads.
+**Output includes `signing_secret`.** Pipe it into the user's secret store and never print it. If it is lost, rotate it with `webhooks rotate-signing-secret <webhook-id>`, not `webhooks get`. Within 24 hours, replace it in every environment that verifies payloads.
 
 ---
 

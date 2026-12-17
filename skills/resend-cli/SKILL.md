@@ -166,7 +166,7 @@ Read the matching reference file for detailed flags and output shapes.
 | # | Mistake | Fix |
 |---|---------|-----|
 | 1 | **Forgetting `--yes` on delete commands** | All `delete`/`rm` subcommands require `--yes` in non-interactive mode — otherwise the CLI exits with an error |
-| 2 | **Losing the webhook `signing_secret`** | Pipe it from `webhooks create` into the user's secret store (see Credential safety). If it is lost or leaked, run `webhooks rotate-signing-secret` and pipe the new one the same way. Within 24 hours, replace it in every environment that verifies payloads |
+| 2 | **Losing the webhook `signing_secret`** | Pipe it from `webhooks create` into the user's secret store (see Credential safety). If it is lost or leaked, run `webhooks rotate-signing-secret <webhook-id>` and pipe the new one the same way. Within 24 hours, replace it in every environment that verifies payloads |
 | 3 | **Omitting `--quiet` in CI** | Without `-q`, spinners and status text still go to stderr (not stdout). Use `-q` for JSON on stdout with no spinner noise on stderr |
 | 4 | **Passing `--scheduled-at` as a flag to batch** | There is no `--scheduled-at` flag on `emails batch` — set `scheduled_at` per-email in the JSON file instead |
 | 5 | **Expecting `domains list` to include DNS records** | List returns summaries only — use `domains get <id>` for the full `records[]` array |
