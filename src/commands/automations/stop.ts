@@ -50,7 +50,9 @@ Runs that are quota_exceeded are cancelled either way.`,
             : resend.automations.stop(id),
         errorCode: 'stop_error',
         onInteractive: (data) => {
-          if (data.status === 'draining') {
+          if (!opts.drain) {
+            console.log('Automation stopped');
+          } else if (data.status === 'draining') {
             console.log(
               'Automation draining. It becomes disabled when its last run finishes.',
             );

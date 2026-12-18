@@ -162,6 +162,19 @@ describe('automations stop command', () => {
     expect(output).toContain('Automation stopped. Status: disabled');
   });
 
+  it('keeps the plain stopped message when --drain is absent', async () => {
+    setInteractive();
+    logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    stderrSpy = vi
+      .spyOn(process.stderr, 'write')
+      .mockImplementation(() => true);
+
+    await stopAutomationCommand.parseAsync(['auto-1'], { from: 'user' });
+
+    const output = logSpy.mock.calls.map((c) => c[0]).join('\n');
+    expect(output).toBe('Automation stopped');
+  });
+
   it('errors with auth_error when no API key', async () => {
     setNonInteractive();
     delete process.env.RESEND_API_KEY;

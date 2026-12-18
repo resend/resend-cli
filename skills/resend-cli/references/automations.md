@@ -68,6 +68,10 @@ Returns `{"object":"automation","id":"<new-automation-id>"}`.
 
 ## automations stop
 
+```
+resend automations stop <id> [--drain]
+```
+
 | Flag | Type | Required | Description |
 |------|------|----------|-------------|
 | `--drain` | boolean | No | Let runs in progress finish instead of cancelling them |
