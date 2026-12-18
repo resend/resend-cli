@@ -24,7 +24,7 @@ Lifecycle:
   1. resend automations create --name "Welcome" --file workflow.json
   2. resend automations update <id> --status enabled
   3. resend automations duplicate <id>                   (copy an automation)
-  4. resend automations stop <id>                        (stop automation)
+  4. resend automations stop <id> [--drain]              (stop automation)
   5. resend automations runs <id>                        (inspect runs)
   6. resend automations open <id>                        (view in dashboard)`,
       examples: [
@@ -34,6 +34,7 @@ Lifecycle:
         'resend automations update <id> --status enabled',
         'resend automations duplicate <id>',
         'resend automations stop <id>',
+        'resend automations stop <id> --drain',
         'resend automations delete <id> --yes',
         'resend automations runs <automation-id>',
         'resend automations runs get --automation-id <id> --run-id <id>',
