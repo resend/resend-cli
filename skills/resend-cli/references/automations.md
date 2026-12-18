@@ -68,13 +68,17 @@ Returns `{"object":"automation","id":"<new-automation-id>"}`.
 
 ## automations stop
 
-```
-resend automations stop <id>
-```
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--drain` | boolean | No | Let runs in progress finish instead of cancelling them |
 
-Stops a running automation by setting its status to disabled and cancelling active runs.
+Without `--drain`, the automation's runs in progress are cancelled and its status becomes `disabled`.
 
-Returns `{"object":"automation","id":"<id>","status":"disabled"}`.
+With `--drain`, runs in progress keep going and no new runs start. The status is `draining` until the last run finishes, then `disabled`. If no run is in progress, the status is `disabled` right away. Draining only changes an `enabled` automation.
+
+Runs that are `quota_exceeded` are cancelled either way.
+
+Returns `{"object":"automation","id":"<id>","status":"disabled"}`, or `"status":"draining"` with `--drain`.
 
 ---
 
