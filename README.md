@@ -1091,7 +1091,7 @@ Agents calling the CLI as a subprocess automatically get JSON output (non-TTY de
 - **Exit code:** `0` success, `1` error
 - **Errors:** Always include `message` and `code` fields
 - **Discovery:** `resend commands` prints the full command tree as JSON (subcommands, options, descriptions).
-- **Feedback:** `resend feedback --message "..."` sends feedback to the Resend team when something is broken, confusing, or missing.
+- **Feedback:** `resend feedback --message "..."` sends feedback to the Resend team when something is broken, confusing, or missing. An agent sends it only after the user sees the exact message and says yes, with all user data redacted.
 
 ### `resend commands`
 
