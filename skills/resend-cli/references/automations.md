@@ -61,6 +61,8 @@ If enabling fails, nothing is published and the status stays the same. The CLI e
   - ``This automation has no trigger step. Send `steps` and `connections` with a trigger, then enable it.``
   - `Connect the trigger to at least one step.`
   - `Step "<key>": <message>` for a step that is not valid, for example a `send_email` step whose template is not published.
+
+  The CLI can't change steps or connections. To fix the workflow, open it in the dashboard with `resend automations open <id>`, or send `steps` and `connections` to the API in a PATCH request.
 - A 409 `resource_locked` with `The automation changed while it was being enabled. Try again.`
 
 ---
