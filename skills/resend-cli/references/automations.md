@@ -19,7 +19,7 @@ Detailed flag specifications for `resend automations` and `resend events` comman
 | Flag | Type | Required | Description |
 |------|------|----------|-------------|
 | `--name <name>` | string | Yes (unless in `--file`) | Automation name |
-| `--status <status>` | string | No | Initial status: `enabled` or `disabled` |
+| `--status <status>` | string | No | Initial status: `enabled` or `disabled`. To turn it on later, use `automations update <id> --status enabled` |
 | `--steps <json>` | string | Yes (unless `--file`) | Steps array as JSON string |
 | `--connections <json>` | string | Yes (unless `--file`) | Connections array as JSON string |
 | `--file <path>` | string | No | Path to JSON file with full payload (use `"-"` for stdin) |
@@ -52,6 +52,19 @@ Returns the full automation object including steps and connections.
 resend automations update <id> --status enabled
 ```
 
+`--status enabled` on an automation that is off (`disabled` or `draining`) publishes its latest workflow, including any unpublished draft, and turns it on. On an automation that is already `enabled`, nothing changes, and an unpublished draft stays unpublished.
+
+If enabling fails, nothing is published and the status stays the same. The CLI exits with `update_error` and the API's message:
+
+- A 422 `validation_error` with one of these messages. Fix the problem and enable again. Each attempt reports only one problem.
+  - ``This automation has no steps to run. Send `steps` and `connections` in a PATCH request, then enable it.``
+  - ``This automation has no trigger step. Send `steps` and `connections` with a trigger, then enable it.``
+  - `Connect the trigger to at least one step.`
+  - `Step "<key>": <message>` for a step that is not valid, for example a `send_email` step whose template is not published.
+
+  The CLI can't change steps or connections. To fix the workflow, open it in the dashboard with `resend automations open <id>`, or send `steps` and `connections` to the API in a PATCH request.
+- A 409 `resource_locked` with `The automation changed while it was being enabled. Try again.`
+
 ---
 
 ## automations duplicate
@@ -60,7 +73,7 @@ resend automations update <id> --status enabled
 resend automations duplicate <id>
 ```
 
-Creates a copy of an existing automation, including its steps and connections.
+Creates a copy of an existing automation, including its steps and connections. The copy starts disabled. Run `automations update <new-id> --status enabled` to publish it and turn it on.
 
 Returns `{"object":"automation","id":"<new-automation-id>"}`.
 
