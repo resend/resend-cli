@@ -110,6 +110,55 @@ describe('topics update command', () => {
     });
   });
 
+  it.each([
+    'public',
+    'private',
+  ])('updates only the visibility with --visibility %s', async (visibility) => {
+    spies = setupOutputSpies();
+
+    await updateTopicCommand.parseAsync(
+      ['top_abc123', '--visibility', visibility],
+      { from: 'user' },
+    );
+
+    expect(mockUpdate).toHaveBeenCalledTimes(1);
+    const payload = mockUpdate.mock.calls[0][0] as Record<string, unknown>;
+    expect(payload).toStrictEqual({ id: 'top_abc123', visibility });
+  });
+
+  it('omits visibility when --visibility is not provided', async () => {
+    spies = setupOutputSpies();
+
+    await updateTopicCommand.parseAsync(
+      ['top_abc123', '--name', 'Security Alerts'],
+      { from: 'user' },
+    );
+
+    const payload = mockUpdate.mock.calls[0][0] as Record<string, unknown>;
+    expect(payload).toStrictEqual({
+      id: 'top_abc123',
+      name: 'Security Alerts',
+    });
+  });
+
+  it('rejects an invalid --visibility value', async () => {
+    setNonInteractive();
+    stderrSpy = vi
+      .spyOn(process.stderr, 'write')
+      .mockImplementation(() => true);
+    exitSpy = mockExitThrow();
+
+    await expectExit1(() =>
+      updateTopicCommand.parseAsync(['top_abc123', '--visibility', 'hidden'], {
+        from: 'user',
+      }),
+    );
+
+    const output = stderrSpy.mock.calls.map((c) => c[0]).join(' ');
+    expect(output).toContain('Allowed choices are public, private');
+    expect(mockUpdate).not.toHaveBeenCalled();
+  });
+
   it('outputs JSON with id when non-interactive', async () => {
     spies = setupOutputSpies();
 
@@ -123,7 +172,7 @@ describe('topics update command', () => {
     expect(parsed.id).toBe('top_abc123');
   });
 
-  it('errors with no_changes when neither --name nor --description provided', async () => {
+  it('errors with no_changes when no update option is provided', async () => {
     setNonInteractive();
     errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     exitSpy = mockExitThrow();
@@ -134,6 +183,7 @@ describe('topics update command', () => {
 
     const output = errorSpy.mock.calls.map((c) => c[0]).join(' ');
     expect(output).toContain('no_changes');
+    expect(output).toContain('--name, --description, or --visibility');
   });
 
   it('does not call SDK when no_changes error is raised', async () => {

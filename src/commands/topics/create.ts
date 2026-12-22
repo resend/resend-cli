@@ -19,6 +19,12 @@ export const createTopicCommand = new Command('create')
       .choices(['opt_in', 'opt_out'] as const)
       .default('opt_in' as const),
   )
+  .addOption(
+    new Option(
+      '--visibility <mode>',
+      'Who can see the topic on the unsubscribe page (API default: private)',
+    ).choices(['public', 'private'] as const),
+  )
   .addHelpText(
     'after',
     buildHelpText({
@@ -31,12 +37,17 @@ Example topics: "Product Updates", "Security Alerts", "Weekly Digest".
   opt_in   Contacts receive broadcasts unless they explicitly opt out (default)
   opt_out  Contacts do NOT receive broadcasts unless they explicitly opt in
 
+--visibility controls who can see the topic on the unsubscribe page:
+  public   All contacts can see the topic
+  private  Only contacts who are opted in to the topic can see it (default)
+
 Non-interactive: --name is required.`,
       output: `  {"id":"<uuid>"}`,
       errorCodes: ['auth_error', 'missing_name', 'create_error'],
       examples: [
         'resend topics create --name "Product Updates"',
         'resend topics create --name "Weekly Digest" --default-subscription opt_out',
+        'resend topics create --name "Changelog" --visibility public',
         'resend topics create --name "Security Alerts" --description "Critical security notices" --json',
       ],
     }),
@@ -59,6 +70,7 @@ Non-interactive: --name is required.`,
             name,
             defaultSubscription: opts.defaultSubscription,
             ...(opts.description && { description: opts.description }),
+            ...(opts.visibility && { visibility: opts.visibility }),
           }),
         onInteractive: (data) => {
           console.log(`Topic created: ${data.id}`);
