@@ -7,6 +7,7 @@ import {
   type MockInstance,
   vi,
 } from 'vitest';
+import { listSecurityCheckFindingsCommand } from '../../../src/commands/security-checks/findings';
 import { getSecurityCheckCommand } from '../../../src/commands/security-checks/get';
 import { listSecurityChecksCommand } from '../../../src/commands/security-checks/list';
 import { recheckSecurityChecksCommand } from '../../../src/commands/security-checks/recheck';
@@ -25,14 +26,19 @@ const check = {
   id: 'api_keys.recently_used',
   severity: 'low',
   status: 'failed',
-  title: 'API keys used recently',
-  description: 'Unused API keys are a risk if they leak.',
-  criteria: 'Every API key was used in the last 30 days.',
+  name: 'API key usage',
+  description: 'Nobody used these keys in the last 30 days.',
+  criteria: 'API keys should have been used in the last 30 days.',
   dashboard_url: 'https://resend.com/api-keys',
-  evaluated_at: '2026-12-10T12:00:00.000Z',
-  status_changed_at: '2026-12-09T12:00:00.000Z',
+  updated_at: '2026-12-10 03:00:00+00',
+  status_changed_at: '2026-12-03 03:00:00+00',
   finding_count: 1,
-  findings: [{ object: 'api_key', id: 'key-id-1', name: 'Production' }],
+};
+
+const findings = {
+  object: 'list',
+  has_more: false,
+  data: [{ object: 'api_key', id: 'key-id-1', name: 'Production' }],
 };
 
 const mockList = vi.fn(async () => ({
@@ -40,6 +46,7 @@ const mockList = vi.fn(async () => ({
   error: null,
 }));
 const mockGet = vi.fn(async () => ({ data: check, error: null }));
+const mockListFindings = vi.fn(async () => ({ data: findings, error: null }));
 const mockRecheck = vi.fn(async () => ({
   data: { object: 'security_check_recheck' },
   error: null,
@@ -48,7 +55,12 @@ const mockRecheck = vi.fn(async () => ({
 vi.mock('resend', () => ({
   Resend: class MockResend {
     constructor(public key: string) {}
-    securityChecks = { list: mockList, get: mockGet, recheck: mockRecheck };
+    securityChecks = {
+      list: mockList,
+      get: mockGet,
+      recheck: mockRecheck,
+      findings: { list: mockListFindings },
+    };
   },
 }));
 
@@ -63,6 +75,7 @@ describe('security-checks commands', () => {
     process.env.RESEND_API_KEY = 're_test_key';
     mockList.mockClear();
     mockGet.mockClear();
+    mockListFindings.mockClear();
     mockRecheck.mockClear();
   });
 
@@ -142,6 +155,45 @@ describe('security-checks commands', () => {
     expect(output).toContain('fetch_error');
   });
 
+  it('lists the findings of a security check', async () => {
+    spies = setupOutputSpies();
+
+    await listSecurityCheckFindingsCommand.parseAsync(
+      ['api_keys.recently_used'],
+      { from: 'user' },
+    );
+
+    expect(mockListFindings).toHaveBeenCalledWith({
+      securityCheckId: 'api_keys.recently_used',
+    });
+    expect(lastJson()).toEqual(findings);
+  });
+
+  it('errors with list_error for a check about members', async () => {
+    setNonInteractive();
+    mockListFindings.mockResolvedValueOnce(
+      mockSdkError(
+        "Member findings aren't available through the API.",
+        'validation_error',
+      ),
+    );
+    errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    stderrSpy = vi
+      .spyOn(process.stderr, 'write')
+      .mockImplementation(() => true);
+    exitSpy = mockExitThrow();
+
+    await expectExit1(() =>
+      listSecurityCheckFindingsCommand.parseAsync(['members.mfa_enabled'], {
+        from: 'user',
+      }),
+    );
+
+    const output = errorSpy.mock.calls.map((c) => c[0]).join(' ');
+    expect(output).toContain('list_error');
+    expect(output).toContain("Member findings aren't available");
+  });
+
   it('asks for a new run and prints the API response', async () => {
     spies = setupOutputSpies();
 
@@ -172,19 +224,16 @@ describe('security-checks commands', () => {
   });
 
   it('shows the latest version, key names and caller count of an SDK finding', () => {
-    const output = renderFindingsTable({
-      ...check,
-      findings: [
-        {
-          object: 'sdk_version',
-          id: 'resend-node@6.1.0',
-          name: 'resend-node 6.1.0',
-          latest_version: '6.43.2',
-          api_key_names: ['Production', 'Staging'],
-          caller_count: 3,
-        },
-      ],
-    });
+    const output = renderFindingsTable([
+      {
+        object: 'sdk_version',
+        id: 'resend-node@6.1.0',
+        name: 'Node.js SDK 6.1.0',
+        latest_version: '6.43.2',
+        api_key_names: ['Production', 'Staging'],
+        caller_count: 3,
+      },
+    ]);
 
     expect(output).toContain(
       'latest 6.43.2; keys Production, Staging; callers 3',

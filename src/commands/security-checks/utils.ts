@@ -1,9 +1,9 @@
-import type { SecurityCheck } from 'resend';
+import type { SecurityCheck, SecurityCheckFinding } from 'resend';
 import type { PickerConfig } from '../../lib/prompts';
 import { renderTable } from '../../lib/table';
 
 type SdkVersionFinding = Extract<
-  SecurityCheck['findings'][number],
+  SecurityCheckFinding,
   { object: 'sdk_version' }
 >;
 
@@ -14,17 +14,17 @@ export const securityCheckPickerConfig: PickerConfig<SecurityCheck> = {
   resource: 'security check',
   resourcePlural: 'security checks',
   fetchItems: (resend) => resend.securityChecks.list(),
-  display: (check) => ({ label: check.title, hint: check.id }),
+  display: (check) => ({ label: check.name, hint: check.id }),
 };
 
 export function renderSecurityChecksTable(checks: SecurityCheck[]): string {
   const rows = checks.map((check) => [
     check.status,
     check.severity,
-    check.title,
+    check.name,
     check.id,
     String(check.finding_count),
-    check.evaluated_at ?? 'not checked yet',
+    check.updated_at ?? 'not checked yet',
   ]);
   return renderTable(
     ['Status', 'Severity', 'Check', 'ID', 'Findings', 'Last checked'],
@@ -33,14 +33,14 @@ export function renderSecurityChecksTable(checks: SecurityCheck[]): string {
   );
 }
 
-export function renderFindingsTable(check: SecurityCheck): string {
-  const rows = check.findings.map((finding) => [
+export function renderFindingsTable(findings: SecurityCheckFinding[]): string {
+  const rows = findings.map((finding) => [
     finding.object,
     finding.name,
     finding.id,
     finding.object === 'sdk_version' ? sdkVersionDetail(finding) : '',
   ]);
-  return renderTable(['Type', 'Name', 'ID', 'Detail'], rows, '(none listed)');
+  return renderTable(['Type', 'Name', 'ID', 'Detail'], rows, '(no findings)');
 }
 
 function sdkVersionDetail(finding: SdkVersionFinding): string {
