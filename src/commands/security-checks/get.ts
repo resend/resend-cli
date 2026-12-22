@@ -3,7 +3,7 @@ import { runGet } from '../../lib/actions';
 import type { GlobalOpts } from '../../lib/client';
 import { buildHelpText } from '../../lib/help-text';
 import { pickId } from '../../lib/prompts';
-import { BETA_CONTEXT, securityCheckPickerConfig } from './utils';
+import { securityCheckPickerConfig } from './utils';
 
 export const getSecurityCheckCommand = new Command('get')
   .description(
@@ -13,9 +13,7 @@ export const getSecurityCheckCommand = new Command('get')
   .addHelpText(
     'after',
     buildHelpText({
-      context: `${BETA_CONTEXT}
-
-To see what the check flags, run security-checks findings <id>.`,
+      context: `To see what the check flags, run security-checks findings <id>.`,
       output: `  {"object":"security_check","id":"<id>","severity":"high|medium|low","status":"passed|failed|unknown","name":"<name>","description":"<text>","criteria":"<text>","dashboard_url":"<url>|null","updated_at":"<date>|null","status_changed_at":"<date>|null","finding_count":1}`,
       errorCodes: ['auth_error', 'fetch_error'],
       examples: [

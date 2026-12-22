@@ -2,7 +2,7 @@ import { Command } from '@commander-js/extra-typings';
 import { runList } from '../../lib/actions';
 import type { GlobalOpts } from '../../lib/client';
 import { buildHelpText } from '../../lib/help-text';
-import { BETA_CONTEXT, renderSecurityChecksTable } from './utils';
+import { renderSecurityChecksTable } from './utils';
 
 export const listSecurityChecksCommand = new Command('list')
   .alias('ls')
@@ -10,7 +10,6 @@ export const listSecurityChecksCommand = new Command('list')
   .addHelpText(
     'after',
     buildHelpText({
-      context: BETA_CONTEXT,
       output: `  {"object":"list","has_more":false,"data":[{"object":"security_check","id":"<id>","severity":"high|medium|low","status":"passed|failed|unknown","name":"<name>","description":"<text>","criteria":"<text>","dashboard_url":"<url>|null","updated_at":"<date>|null","status_changed_at":"<date>|null","finding_count":0}]}`,
       errorCodes: ['auth_error', 'list_error'],
       examples: [

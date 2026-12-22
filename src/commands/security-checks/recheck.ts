@@ -2,7 +2,6 @@ import { Command } from '@commander-js/extra-typings';
 import { runWrite } from '../../lib/actions';
 import type { GlobalOpts } from '../../lib/client';
 import { buildHelpText } from '../../lib/help-text';
-import { BETA_CONTEXT } from './utils';
 
 export const recheckSecurityChecksCommand = new Command('recheck')
   .description(
@@ -11,9 +10,7 @@ export const recheckSecurityChecksCommand = new Command('recheck')
   .addHelpText(
     'after',
     buildHelpText({
-      context: `${BETA_CONTEXT}
-
-Results are usually ready within a minute: run security-checks list until updated_at changes.
+      context: `Results are usually ready within a minute: run security-checks list until updated_at changes.
 A run in the last 15 seconds starts no new run. Too many rechecks fail with recheck_error.`,
       output: '  {"object":"security_check_recheck"}',
       errorCodes: ['auth_error', 'recheck_error'],

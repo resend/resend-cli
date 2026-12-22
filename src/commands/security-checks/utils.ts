@@ -7,9 +7,6 @@ type SdkVersionFinding = Extract<
   { object: 'sdk_version' }
 >;
 
-export const BETA_CONTEXT = `Security checks is in beta. Turn it on for your team in Settings > Labs
-(https://resend.com/settings/labs). Teams without it get a not_found error.`;
-
 export const securityCheckPickerConfig: PickerConfig<SecurityCheck> = {
   resource: 'security check',
   resourcePlural: 'security checks',

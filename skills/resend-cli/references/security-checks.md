@@ -2,7 +2,7 @@
 
 Detailed flag specifications for `resend security-checks` commands.
 
-Security checks is in beta. The team turns it on in Settings > Labs (https://resend.com/settings/labs). Teams without it get a `not_found` error. Use a full access API key.
+Use a full access API key.
 
 ---
 

@@ -1016,8 +1016,6 @@ resend inboxes agent update <inbox-id> --actions draft_reply add_labels archive
 
 ### Security checks
 
-Security checks is in beta. Turn it on for your team in [Settings > Labs](https://resend.com/settings/labs). Teams without it get a `not_found` error.
-
 Resend checks your team's members, MFA, API keys, authorized apps and SDK versions. Each check passes, fails, or is `unknown` when it has no result yet.
 
 #### Subcommands
