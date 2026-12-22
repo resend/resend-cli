@@ -34,8 +34,9 @@ type WithSpinnerOptions = {
  * The spinner is purely a loading indicator — it clears itself when the call
  * completes. Callers are responsible for printing success output.
  *
- * Always retries rate_limit_exceeded (HTTP 429) up to 3 times via withRetry,
- * with retry-after when available or 1s/2s/4s backoff. When `retryTransient`
+ * Retries rate_limit_exceeded (HTTP 429) up to 3 times via withRetry,
+ * with retry-after when available or 1s/2s/4s backoff. A retry-after over
+ * 60s is not retried, and the error is returned at once. When `retryTransient`
  * is set, also retries transient 5xx errors (internal_server_error,
  * service_unavailable, gateway_timeout) with the same schedule. Callers
  * should opt into transient retry only for idempotent operations.

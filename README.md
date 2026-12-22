@@ -1014,6 +1014,62 @@ resend inboxes agent update <inbox-id> --actions draft_reply add_labels archive
 
 ---
 
+### Security checks
+
+Resend checks your team's members, MFA, API keys, authorized apps and SDK versions. Each check passes, fails, or is `unknown` when it has no result yet.
+
+#### Subcommands
+
+- `list`
+- `get`
+- `findings`
+- `recheck`
+
+#### Aliases
+
+- `security-checks ls` → `list`
+
+---
+
+#### **`resend security-checks list`**
+
+Lists every security check with its status, severity and finding count.
+
+Running `resend security-checks` with no subcommand runs `list`.
+
+```bash
+resend security-checks list
+resend security-checks list --json
+```
+
+#### **`resend security-checks get`**
+
+Gets one check with its criteria and finding count.
+
+```bash
+resend security-checks get api_keys.recently_used
+resend security-checks get sdks.up_to_date --json
+```
+
+#### **`resend security-checks findings`**
+
+Lists the API keys, apps or client versions that a check flags, up to 250. `finding_count` on the check is the full number. Checks about members fail with `list_error`: see those findings in the dashboard.
+
+```bash
+resend security-checks findings api_keys.recently_used
+resend security-checks findings sdks.up_to_date --json
+```
+
+#### **`resend security-checks recheck`**
+
+Runs every check again, in the background. Results are usually ready within a minute: run `list` until `updated_at` changes. A run in the last 15 seconds starts no new run. Too many rechecks fail with `recheck_error`.
+
+```bash
+resend security-checks recheck
+```
+
+---
+
 ## Global options
 
 These flags work on every command and are passed before the subcommand:

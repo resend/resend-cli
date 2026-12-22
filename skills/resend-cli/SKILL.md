@@ -13,7 +13,7 @@ metadata:
   author: resend
   # Skill version is independent from the CLI/package.json version —
   # bump it on skill content changes, not CLI releases.
-  version: "2.28.3"
+  version: "2.29.0"
   homepage: https://resend.com/docs/cli-agents
   source: https://github.com/resend/resend-cli
   openclaw:
@@ -58,6 +58,7 @@ references:
   - references/topics.md
   - references/logs.md
   - references/suppressions.md
+  - references/security-checks.md
   - references/inboxes.md
   - references/webhooks.md
   - references/auth.md
@@ -146,6 +147,7 @@ Auth resolves: `RESEND_API_KEY` env > config file (`resend login --key` or `rese
 | `logs` | list, get, open |
 | `usage` | Show account-level usage and quota limits (emails, contacts, segments, broadcasts, AI credits, automation runs, domains, rate limit) |
 | `suppressions` _(beta)_ | list, add, get, delete, batch — requires account enrollment |
+| `security-checks` | list, get, findings, recheck |
 | `inboxes` | create, list, get, update, delete, threads (list, search, get, update, delete), threads labels (add, set, remove), threads emails (list, get, reply, forward), labels (list, create, update, delete), drafts (list, create, get, update, delete, send), agent (get, update) |
 | `api-keys` | create, list, update, delete |
 | `automations` | create, get, list, update, delete, duplicate, stop, open, runs |
@@ -233,6 +235,7 @@ resend doctor -q
 - **Working with templates** → [references/templates.md](references/templates.md)
 - **Viewing API request logs** → [references/logs.md](references/logs.md)
 - **Managing the suppression list** (beta) → [references/suppressions.md](references/suppressions.md)
+- **Checking the team's security setup** → [references/security-checks.md](references/security-checks.md)
 - **Managing inboxes and received email** → [references/inboxes.md](references/inboxes.md)
 - **Creating automations or sending events** → [references/automations.md](references/automations.md)
 - **Setting up webhooks or listening for events** → [references/webhooks.md](references/webhooks.md)

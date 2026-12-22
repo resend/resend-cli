@@ -207,8 +207,8 @@ importers:
         specifier: 1.1.1
         version: 1.1.1
       resend:
-        specifier: 6.48.0
-        version: 6.48.0
+        specifier: 6.51.0
+        version: 6.51.0
     devDependencies:
       '@biomejs/biome':
         specifier: 2.4.11
@@ -1104,8 +1104,8 @@ packages:
     resolution: {integrity: sha512-fGxEI7+wsG9xrvdjsrlmL22OMTTiHRwAMroiEeMgq8gzoLC/PQr7RsRDSTLUg/bZAZtF+TVIkHc6/4RIKrui+Q==}
     engines: {node: '>=0.10.0'}
 
-  resend@6.48.0:
-    resolution: {integrity: sha512-NZoh1pO/lAPN47CgHttY3WsbdlOQ16lmyPeuoRjjXKqQNFd+S48mYvnDBtW/bmGEli9ny0aKTzOHMILxfJxh1Q==}
+  resend@6.51.0:
+    resolution: {integrity: sha512-ImQWhf6WUEDeegxLZfJX0whgJWA2E9H27rXpb9OFXqMi6hjXec4YD84/qDsgmCk98deEvNKFT3xH91w2LmbRnw==}
     engines: {node: '>=20'}
     peerDependencies:
       '@react-email/render': '*'
@@ -2072,7 +2072,7 @@ snapshots:
 
   require-directory@2.1.1: {}
 
-  resend@6.48.0:
+  resend@6.51.0:
     dependencies:
       postal-mime: 2.7.6
       standardwebhooks: 1.1.1
