@@ -13,7 +13,7 @@ export const recheckSecurityChecksCommand = new Command('recheck')
     buildHelpText({
       context: `${BETA_CONTEXT}
 
-Results are usually ready within a minute: run security-checks list until evaluated_at changes.
+Results are usually ready within a minute: run security-checks list until updated_at changes.
 A run in the last 15 seconds starts no new run. Too many rechecks fail with recheck_error.`,
       output: '  {"object":"security_check_recheck"}',
       errorCodes: ['auth_error', 'recheck_error'],

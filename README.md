@@ -986,6 +986,7 @@ Resend checks your team's members, MFA, API keys, authorized apps and SDK versio
 
 - `list`
 - `get`
+- `findings`
 - `recheck`
 
 #### Aliases
@@ -1007,16 +1008,25 @@ resend security-checks list --json
 
 #### **`resend security-checks get`**
 
-Gets one check with its criteria and findings. `findings` lists at most 100 items and never lists members. `finding_count` counts all of them.
+Gets one check with its criteria and finding count.
 
 ```bash
 resend security-checks get api_keys.recently_used
 resend security-checks get sdks.up_to_date --json
 ```
 
+#### **`resend security-checks findings`**
+
+Lists the API keys, apps or client versions that a check flags, up to 250. `finding_count` on the check is the full number. Checks about members fail with `list_error`: see those findings in the dashboard.
+
+```bash
+resend security-checks findings api_keys.recently_used
+resend security-checks findings sdks.up_to_date --json
+```
+
 #### **`resend security-checks recheck`**
 
-Runs every check again, in the background. Results are usually ready within a minute: run `list` until `evaluated_at` changes. A run in the last 15 seconds starts no new run. Too many rechecks fail with `recheck_error`.
+Runs every check again, in the background. Results are usually ready within a minute: run `list` until `updated_at` changes. A run in the last 15 seconds starts no new run. Too many rechecks fail with `recheck_error`.
 
 ```bash
 resend security-checks recheck
