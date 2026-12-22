@@ -94,6 +94,52 @@ describe('topics create command', () => {
     expect(args.description).toBe('Get notified about new features');
   });
 
+  it.each([
+    'public',
+    'private',
+  ])('passes --visibility %s to the SDK', async (visibility) => {
+    spies = setupOutputSpies();
+
+    await createTopicCommand.parseAsync(
+      ['--name', 'Product Updates', '--visibility', visibility],
+      { from: 'user' },
+    );
+
+    expect(mockCreate).toHaveBeenCalledTimes(1);
+    const args = mockCreate.mock.calls[0][0] as Record<string, unknown>;
+    expect(args.visibility).toBe(visibility);
+  });
+
+  it('omits visibility when --visibility is not provided', async () => {
+    spies = setupOutputSpies();
+
+    await createTopicCommand.parseAsync(['--name', 'Product Updates'], {
+      from: 'user',
+    });
+
+    const args = mockCreate.mock.calls[0][0] as Record<string, unknown>;
+    expect(args).not.toHaveProperty('visibility');
+  });
+
+  it('rejects an invalid --visibility value', async () => {
+    setNonInteractive();
+    stderrSpy = vi
+      .spyOn(process.stderr, 'write')
+      .mockImplementation(() => true);
+    exitSpy = mockExitThrow();
+
+    await expectExit1(() =>
+      createTopicCommand.parseAsync(
+        ['--name', 'Product Updates', '--visibility', 'hidden'],
+        { from: 'user' },
+      ),
+    );
+
+    const output = stderrSpy.mock.calls.map((c) => c[0]).join(' ');
+    expect(output).toContain('Allowed choices are public, private');
+    expect(mockCreate).not.toHaveBeenCalled();
+  });
+
   it('outputs JSON with id when non-interactive', async () => {
     spies = setupOutputSpies();
 
