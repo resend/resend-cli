@@ -25,6 +25,7 @@ const mockList = vi.fn(async () => ({
         name: 'Product Updates',
         description: 'Get notified about new features',
         default_subscription: 'opt_in' as const,
+        visibility: 'private' as const,
         created_at: '2026-01-01 00:00:00+00',
       },
     ],
@@ -80,6 +81,7 @@ describe('topics list command', () => {
     expect(Array.isArray(parsed.data)).toBe(true);
     expect(parsed.data[0].name).toBe('Product Updates');
     expect(parsed.data[0].id).toBe('top_abc123');
+    expect(parsed.data[0].visibility).toBe('private');
   });
 
   it('errors with auth_error when no API key', async () => {

@@ -17,6 +17,7 @@ Lists all topics. No pagination flags.
 | `--name <name>` | string | Yes (non-interactive) | Topic name |
 | `--description <desc>` | string | No | Description |
 | `--default-subscription <mode>` | string | No | `opt_in` (default) \| `opt_out` |
+| `--visibility <mode>` | string | No | Who can see the topic on the unsubscribe page: `public` (all contacts) \| `private` (only contacts opted in to it). The API defaults to `private` |
 
 ---
 
@@ -34,8 +35,9 @@ Lists all topics. No pagination flags.
 |------|------|-------------|
 | `--name <name>` | string | New name |
 | `--description <desc>` | string | New description. Pass `""` to clear it |
+| `--visibility <mode>` | string | Who can see the topic on the unsubscribe page: `public` (all contacts) \| `private` (only contacts opted in to it). Unchanged when omitted |
 
-At least one of `--name` or `--description` is required — otherwise the CLI errors with `no_changes`. An empty `--description` is sent as-is and clears the description shown to contacts.
+At least one of `--name`, `--description`, or `--visibility` is required — otherwise the CLI errors with `no_changes`. An empty `--description` is sent as-is and clears the description shown to contacts.
 
 `default_subscription` cannot be changed after creation.
 

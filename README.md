@@ -74,7 +74,7 @@ Use this when you want to change the CLI and run your build locally.
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org) 20+
+- [Node.js](https://nodejs.org) 22.12+
 
 ### Setup
 
@@ -443,6 +443,44 @@ The CLI version and the detected AI agent are added to the metadata automaticall
 
 ```json
 { "object": "feedback", "id": "<uuid>" }
+```
+
+---
+
+### Domains
+
+With the Resend CLI, you can manage the domains you send and receive email from.
+
+#### Subcommands
+
+- `list`
+- `create`
+- `get`
+- `connect-link`
+- `verify`
+- `update`
+- `delete`
+- `claim` (`create`, `get`, `verify`)
+- `forge` (`enable`)
+
+#### Aliases
+
+- `domains ls` → `list`
+- `domains rm` → `delete`
+
+---
+
+#### **`resend domains connect-link`**
+
+Gets one-click Domain Connect links for a domain. Each link opens the domain's DNS provider, where the owner approves the records Resend needs. The `purpose` of a link is `mail` or `tracking`.
+
+When the DNS provider doesn't support Domain Connect, the command says so and points to `resend domains get <id>`, whose records you add by hand. With `--json`, the output is `{"object":"connect_link","supported":false}`.
+
+Omit the ID in a terminal to pick from a list.
+
+```bash
+resend domains connect-link 4dd369bc-aa82-4ff3-97de-514ae3000ee0
+resend domains connect-link 4dd369bc-aa82-4ff3-97de-514ae3000ee0 --json
 ```
 
 ---
@@ -1111,7 +1149,7 @@ Agents calling the CLI as a subprocess automatically get JSON output (non-TTY de
 - **Exit code:** `0` success, `1` error
 - **Errors:** Always include `message` and `code` fields
 - **Discovery:** `resend commands` prints the full command tree as JSON (subcommands, options, descriptions).
-- **Feedback:** `resend feedback --message "..."` sends feedback to the Resend team when something is broken, confusing, or missing.
+- **Feedback:** `resend feedback --message "..."` sends feedback to the Resend team when something is broken, confusing, or missing. An agent sends it only after the user sees the exact message and says yes, with all user data redacted.
 
 ### `resend commands`
 

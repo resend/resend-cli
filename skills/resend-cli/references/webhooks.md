@@ -29,7 +29,7 @@ Detailed flag specifications for `resend webhooks` commands.
 - Topic: `topic.created`, `topic.updated`, `topic.deleted`
 - Inbox: `inbox.created`, `inbox.updated`, `inbox.deleted`, `inbox.thread.created`, `inbox.email.received`, `inbox.email.sent`, `inbox.thread.folder.updated`, `inbox.thread.assigned`, `inbox.thread.unassigned`, `inbox.thread.labels.updated`, `inbox.draft.created`, `inbox.draft.updated`, `inbox.draft.sent`, `inbox.draft.deleted`
 
-**Output includes `signing_secret`.** `webhooks get` returns it again.
+**Output includes `signing_secret`.** Pipe it into the user's secret store and never print it. If it is lost, rotate it with `webhooks rotate-signing-secret <webhook-id>`, not `webhooks get`. Within 24 hours, replace it in every environment that verifies payloads.
 
 ---
 
@@ -37,7 +37,7 @@ Detailed flag specifications for `resend webhooks` commands.
 
 **Argument:** `<id>` — Webhook ID
 
-Returns the webhook including its `signing_secret`.
+Returns the webhook and its `signing_secret`. Never print the secret, and do not use `get` to recover a lost one. Select only the fields you need with `jq`, for example `jq '{id, endpoint, events, status}'`.
 
 ---
 
@@ -71,7 +71,7 @@ Generates a new signing secret. For 24 hours, payloads are signed with both the
 new and the previous secret, so either one verifies them. After that, only the
 new secret does.
 
-Returns `{"object":"webhook","id":"<uuid>","signing_secret":"whsec_..."}`.
+Returns `{"object":"webhook","id":"<uuid>","signing_secret":"whsec_..."}`. Pipe the new secret into the user's secret store and never print it.
 
 ---
 
@@ -148,8 +148,10 @@ Start a local server that receives Resend webhook events in real time via a publ
 
 **Behavior:**
 1. Starts a local HTTP server on `--port`
-2. Registers a temporary Resend webhook pointing at `--url` and prints its signing secret in the banner
+2. Registers a temporary Resend webhook pointing at `--url`. In an interactive terminal, the banner shows its signing secret so a `--forward-to` app can verify Svix headers. When output is JSON (`--json`, `-q`, or a non-interactive shell), there is no banner
 3. Verifies each request's Svix signature; missing or invalid signatures get HTTP 400 and are not displayed or forwarded
 4. Displays incoming events in the terminal
 5. Optionally forwards payloads to `--forward-to` with original Svix headers
 6. Deletes the temporary webhook on exit (Ctrl+C)
+
+As an agent, run `listen` with `--json`, which prints one JSON line per event and never the secret. If the user's `--forward-to` app needs the secret, ask the user to run `listen` in their own terminal.

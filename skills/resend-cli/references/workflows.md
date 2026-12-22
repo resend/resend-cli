@@ -160,17 +160,22 @@ resend broadcasts send <broadcast-id> --scheduled-at "in 2 hours"
 ## 6. Webhook Setup
 
 ```bash
-# Create webhook for email delivery events
+# Create webhook for email delivery events.
+# Pipe the signing secret into your app's secret store, never to the terminal.
+# This example uses GitHub Actions secrets. Use the store the user picks.
 resend webhooks create \
   --endpoint https://yourapp.com/webhooks/resend \
-  --events email.delivered email.bounced email.complained
-
-# Use the signing_secret from output to verify payloads; "resend webhooks get" returns it again
+  --events email.delivered email.bounced email.complained \
+  -q | jq -r .signing_secret | gh secret set RESEND_WEBHOOK_SECRET
 
 # Or subscribe to all events
 resend webhooks create \
   --endpoint https://yourapp.com/webhooks/resend \
-  --events all
+  --events all \
+  -q | jq -r .signing_secret | gh secret set RESEND_WEBHOOK_SECRET
+
+# Find the webhook ID later
+resend webhooks list -q | jq '.data[] | {id, endpoint}'
 
 # Disable temporarily
 resend webhooks update <webhook-id> --status disabled
@@ -181,18 +186,23 @@ resend webhooks update <webhook-id> --status enabled
 # Change subscribed events (replaces entire list)
 resend webhooks update <webhook-id> --events email.delivered email.bounced
 
-# Local development listener (requires a tunnel like ngrok)
-resend webhooks listen --url https://example.ngrok-free.app
+# Local development listener (requires a tunnel like ngrok).
+# --json prints events as JSON lines and no banner, so the signing secret stays out of output.
+resend webhooks listen --url https://example.ngrok-free.app --json
 
-# Forward events to your local app
+# Forward events to your local app.
+# With --json, the app never gets the temporary signing secret. If it must verify
+# signatures, ask the user to run this without --json in their own terminal.
 resend webhooks listen \
   --url https://example.ngrok-free.app \
-  --forward-to localhost:3000/webhook
+  --forward-to localhost:3000/webhook \
+  --json
 
 # Listen for specific events only
 resend webhooks listen \
   --url https://example.ngrok-free.app \
-  --events email.delivered email.bounced
+  --events email.delivered email.bounced \
+  --json
 ```
 
 ---
