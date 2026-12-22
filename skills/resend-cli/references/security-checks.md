@@ -20,7 +20,7 @@ Retrieve one security check with its criteria and finding count.
 
 **Argument:** `[id]` — Security check ID, such as `api_keys.recently_used`. Omit in interactive mode to pick from a list.
 
-To see what the check flags, run `security-checks findings`.
+To see what the check flags, run `security-checks findings <id>`.
 
 **Output:** `{"object":"security_check","id":"...","severity":"...","status":"...","name":"...","description":"...","criteria":"...","dashboard_url":"..."|null,"updated_at":"..."|null,"status_changed_at":"..."|null,"finding_count":1}`
 

@@ -21,7 +21,7 @@ export const listSecurityCheckFindingsCommand = new Command('findings')
 
 Lists at most 250 findings. finding_count on the check is the full number.
 Checks about members fail with list_error: see those findings in the dashboard.`,
-      output: `  {"object":"list","has_more":false,"data":[{"object":"api_key|oauth_grant","id":"<id>","name":"<name>"}]}
+      output: `  {"object":"list","has_more":false,"data":[{"object":"api_key|oauth_grant|sdk_version","id":"<id>","name":"<name>"}]}
   An sdk_version finding also has latest_version, api_key_names and caller_count.`,
       errorCodes: ['auth_error', 'list_error'],
       examples: [
