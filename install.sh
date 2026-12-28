@@ -369,7 +369,7 @@ fi
 echo ""
 info "  Next steps:"
 echo ""
-bold "    export RESEND_API_KEY=re_..."
+bold "    resend login --web"
 bold "    resend --help"
 echo ""
 

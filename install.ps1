@@ -210,7 +210,7 @@ Write-Info "Restart your terminal, then:"
 Write-Host ""
 Write-Info "Next steps:"
 Write-Host ""
-Write-Host "    `$env:RESEND_API_KEY = 're_...'" -ForegroundColor Cyan
+Write-Host "    resend login --web" -ForegroundColor Cyan
 Write-Host "    resend --help" -ForegroundColor Cyan
 Write-Host ""
 return
