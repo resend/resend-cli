@@ -35,9 +35,9 @@ export const createDomainCommand = new Command('create')
   .addHelpText(
     'after',
     buildHelpText({
-      context: `Non-interactive: --name is required (no prompts when stdin/stdout is not a TTY)
-
-Next steps:
+      context:
+        'Non-interactive: --name is required (no prompts when stdin/stdout is not a TTY)',
+      agentContext: `Next steps:
   Add the records at the domain's DNS provider. If you can edit its DNS yourself,
   for example with \`cf\`, \`wrangler\` or CLOUDFLARE_API_TOKEN (Cloudflare), \`aws\` (Route 53),
   \`vercel\`, \`gcloud\` or \`doctl\`, and the user asked you to set up the domain, add them

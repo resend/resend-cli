@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { buildHelpText } from '../../src/lib/help-text';
+import { captureTestEnv, setNonInteractive } from '../helpers';
 
 describe('buildHelpText', () => {
   it('full leaf command — all options, setup: false', () => {
@@ -92,5 +93,40 @@ describe('buildHelpText', () => {
     });
 
     expect(result).toContain('Codes: auth_error | list_error | fetch_error');
+  });
+
+  describe('agentContext', () => {
+    const restoreEnv = captureTestEnv();
+    afterEach(() => restoreEnv());
+
+    const opts = {
+      context: 'Context',
+      agentContext: 'Agent steps',
+      examples: ['resend domains create --name example.com'],
+    };
+
+    it('follows the context when the terminal is not interactive', () => {
+      setNonInteractive();
+
+      expect(buildHelpText(opts)).toContain(
+        'Context\n\nAgent steps\n\nGlobal options:',
+      );
+    });
+
+    it('is left out in an interactive terminal', () => {
+      Object.defineProperty(process.stdin, 'isTTY', {
+        value: true,
+        writable: true,
+      });
+      Object.defineProperty(process.stdout, 'isTTY', {
+        value: true,
+        writable: true,
+      });
+      delete process.env.CI;
+      delete process.env.GITHUB_ACTIONS;
+      delete process.env.TERM;
+
+      expect(buildHelpText(opts)).not.toContain('Agent steps');
+    });
   });
 });
