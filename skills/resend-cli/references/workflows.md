@@ -11,12 +11,19 @@ Multi-step recipes for common Resend CLI tasks.
 npm install -g resend-cli                          # npm
 brew install resend/cli/resend                     # Homebrew (macOS / Linux)
 # Other install methods: https://resend.com/docs/cli
+```
 
-# For local setup, approve access in the browser.
-# Skip login if a secret manager already provides RESEND_API_KEY.
-resend login --web
+For CI or a remote host, set `RESEND_API_KEY` through your secret manager and skip login. Only run this step when the browser and CLI are on the same machine:
 
-# Verify setup
+```bash
+if [ -z "${RESEND_API_KEY:-}" ]; then
+  resend login --web
+fi
+```
+
+Verify setup:
+
+```bash
 resend doctor -q
 ```
 

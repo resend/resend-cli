@@ -206,11 +206,12 @@ $env:PATH = "$env:PATH;$binDir"  # Also update the current session
 
 Write-Info "Added $binDir to PATH (User scope)"
 Write-Host ""
-Write-Info "Restart your terminal, then:"
+Write-Info "Restart your terminal."
 Write-Host ""
-Write-Info "Next steps:"
-Write-Host ""
+Write-Info "On a machine with a local browser:"
 Write-Host "    resend login --web" -ForegroundColor Cyan
+Write-Info "In CI or on a remote host, set RESEND_API_KEY through your secret manager and skip login."
+Write-Host ""
 Write-Host "    resend --help" -ForegroundColor Cyan
 Write-Host ""
 return

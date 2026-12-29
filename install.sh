@@ -367,9 +367,10 @@ else
 fi
 
 echo ""
-info "  Next steps:"
-echo ""
+info "  On a machine with a local browser:"
 bold "    resend login --web"
+info "  In CI or on a remote host, set RESEND_API_KEY through your secret manager and skip login."
+echo ""
 bold "    resend --help"
 echo ""
 

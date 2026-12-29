@@ -104,7 +104,7 @@ The CLI auto-detects non-TTY environments and outputs JSON — no `--json` flag 
   ```json
   {"error":{"message":"...","code":"..."}}
   ```
-- Check `resend whoami` for existing authentication. If the user needs to sign in, prefer `resend login --web` and let them approve access in their browser. See [references/auth.md](references/auth.md) for profile selection and remote hosts.
+- Check `resend whoami` first. If login is needed and the browser is on the same machine, start `resend login --web` in the background. Show the user the authorization URL from stderr and wait for the command to finish. For CI or remote hosts, skip login and use `RESEND_API_KEY` from a secret manager. See [references/auth.md](references/auth.md) for profiles.
 - All `delete`/`rm` commands require `--yes` in non-interactive mode.
 - If a command is broken, confusing, or missing something you needed, you can offer to tell the Resend team with `resend feedback`. Never send it on your own:
   1. Write the message about the CLI only: the command, the flags, the error code, and what you expected. Keep `--metadata` to the command name and error code.
