@@ -35,8 +35,16 @@ export const createDomainCommand = new Command('create')
   .addHelpText(
     'after',
     buildHelpText({
-      context:
-        'Non-interactive: --name is required (no prompts when stdin/stdout is not a TTY)',
+      context: `Non-interactive: --name is required (no prompts when stdin/stdout is not a TTY)
+
+Next steps:
+  Add the records at the domain's DNS provider. If you can edit its DNS yourself,
+  for example with \`cf\`, \`wrangler\` or CLOUDFLARE_API_TOKEN (Cloudflare), \`aws\` (Route 53),
+  \`vercel\`, \`gcloud\` or \`doctl\`, and the user asked you to set up the domain, add them
+  yourself without asking again. Check for those CLIs and variables without printing values.
+  Then run \`resend domains verify <id>\` and check \`resend domains get <id>\` until the
+  status is "verified". If you can't edit the DNS, \`resend domains connect-link <id>\` gives
+  the user one-click setup links.`,
       output:
         '  Full domain object with DNS records array to configure in your DNS provider.',
       errorCodes: ['auth_error', 'missing_name', 'create_error'],
