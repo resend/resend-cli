@@ -44,8 +44,8 @@ Or download the `.exe` directly from the [GitHub releases page](https://github.c
 ## Quickstart
 
 ```bash
-# Authenticate
-resend login
+# Approve login in your browser
+resend login --web
 
 # Send an email
 resend emails send \
@@ -135,15 +135,15 @@ Output: `./dist/resend`
 
 ## Authentication
 
-The CLI resolves your API key using the following priority chain:
+For local development, run `resend login --web` and approve access in your browser. For CI or a remote host, set `RESEND_API_KEY` through your secret manager and skip login. Keep keys out of commands, shell history, and chat.
 
-| Priority    | Source                   | How to set                                |
-| ----------- | ------------------------ | ----------------------------------------- |
-| 1 (highest) | `--api-key` flag         | `resend --api-key re_xxx emails send ...` |
-| 2           | `RESEND_API_KEY` env var | `export RESEND_API_KEY=re_xxx`            |
-| 3 (lowest)  | Config file              | `resend login`                            |
+The CLI checks credentials in this order:
 
-If no key is found from any source, the CLI errors with code `auth_error`.
+1. The `--api-key` flag for this command.
+2. The `RESEND_API_KEY` environment variable.
+3. The selected profile's saved OAuth grant or API key.
+
+Run `resend whoami` to check which source is active.
 
 ---
 
@@ -151,7 +151,7 @@ If no key is found from any source, the CLI errors with code `auth_error`.
 
 ### `resend login`
 
-Authenticate by storing your API key locally. The key is validated against the Resend API before being saved.
+Save credentials for a local profile.
 
 ```bash
 resend login
@@ -159,16 +159,11 @@ resend login
 
 #### Interactive mode (default in terminals)
 
-When run in a terminal, the command checks for an existing key:
-
-- **No key found**: Offers to open the [Resend API keys dashboard](https://resend.com/api-keys) in your browser so you can create one, then prompts for the key.
-- **Existing key found**: Shows the key source (`env`, `config`) and prompts for a new key to replace it.
-
-Enter the key via a masked password input. Your key must start with `re_`.
+Choose **Login with Resend** to authorize the CLI in your browser. If you need to use an API key, choose **Enter API key manually** and enter it at the masked prompt. The CLI validates the key before saving it.
 
 #### Non-interactive mode (CI, pipes, scripts)
 
-The CLI is non-interactive when stdin or stdout is not a TTY, when `CI` or `GITHUB_ACTIONS` is set, or when `TERM=dumb`. In that mode, pass `--web` or `--key`.
+The CLI is non-interactive when stdin or stdout is not a TTY, when `CI` or `GITHUB_ACTIONS` is set, or when `TERM=dumb`. If your CI secret store provides `RESEND_API_KEY`, run commands directly without `resend login`.
 
 `--web` logs in through the browser with no prompts in any mode, so AI agents can run it. The command tries to open the browser, then prints the authorize URL and the target profile to stderr. It waits up to 5 minutes for you to approve the login, then stores an OAuth grant:
 
@@ -180,13 +175,7 @@ resend login --web
 - Without `--profile`, the login goes to the `default` profile and replaces its saved credentials.
 - The status text on stderr comes before any JSON error.
 
-`--key` stores an API key:
-
-```bash
-resend login --key re_xxxxxxxxxxxxx
-```
-
-Omitting both flags in non-interactive mode exits with error code `missing_key`.
+For `resend login` itself, omitting both `--web` and `--key` in non-interactive mode exits with error code `missing_key`.
 
 #### Options
 
@@ -197,14 +186,11 @@ Omitting both flags in non-interactive mode exits with error code `missing_key`.
 
 #### Output
 
-On success, credentials are saved to `~/.config/resend/credentials.json` with `0600` permissions (owner read/write only). The config directory is created with `0700` permissions.
+The CLI stores credentials in secure storage or a local credentials file. The `storage` field identifies the backend.
 
 With `--json`, or when stdout is not a TTY, the result is JSON on stdout:
 
 ```bash
-resend login --key re_xxx --json
-# => {"success":true,"config_path":"...","profile":"default","storage":"...","permission":"full_access"}
-
 resend login --web --json
 # => {"success":true,"config_path":"...","profile":"default","storage":"...","scope":"full_access"}
 ```
@@ -326,10 +312,12 @@ resend emails send \
   --reply-to support@example.com
 ```
 
-**Overriding the API key for one send:**
+**Using a different API key for one send:**
+
+Have your secret manager set `OTHER_RESEND_API_KEY` first. This shell command sets `RESEND_API_KEY` only for this send:
 
 ```bash
-resend --api-key re_other_key emails send \
+RESEND_API_KEY="${OTHER_RESEND_API_KEY:?Set OTHER_RESEND_API_KEY}" resend emails send \
   --from "you@example.com" \
   --to delivered@resend.dev \
   --subject "Test" \

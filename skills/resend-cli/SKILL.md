@@ -13,20 +13,17 @@ metadata:
   author: resend
   # Skill version is independent from the CLI/package.json version —
   # bump it on skill content changes, not CLI releases.
-  version: "2.29.0"
+  version: "2.29.1"
   homepage: https://resend.com/docs/cli-agents
   source: https://github.com/resend/resend-cli
   openclaw:
-    primaryEnv: RESEND_API_KEY
     requires:
-      env:
-        - RESEND_API_KEY
       bins:
         - resend
     envVars:
       - name: RESEND_API_KEY
-        required: true
-        description: Resend API key for authenticating CLI commands
+        required: false
+        description: Optional API key for headless use. Overrides saved credentials.
       - name: RESEND_PROFILE
         required: false
         description: Named auth profile for multi-account setups
@@ -40,8 +37,8 @@ metadata:
       documentation: https://resend.com/docs/cli
 inputs:
   - name: RESEND_API_KEY
-    description: Resend API key for authenticating CLI commands. Get yours at https://resend.com/api-keys
-    required: true
+    description: Optional API key supplied by a secret manager for headless use.
+    required: false
   - name: RESEND_PROFILE
     description: Named auth profile for multi-account setups. Selects which stored API key to use (see `resend auth`).
     required: false
@@ -107,7 +104,7 @@ The CLI auto-detects non-TTY environments and outputs JSON — no `--json` flag 
   ```json
   {"error":{"message":"...","code":"..."}}
   ```
-- Authenticate via a `RESEND_API_KEY` already set in the environment. Never rely on interactive login. If no key is available, start `resend login --web` in the background, because it blocks for up to 5 minutes. Give the user the URL it prints to stderr (see [references/auth.md](references/auth.md)).
+- Check `resend whoami` first. If login is needed and the browser is on the same machine, start `resend login --web` in the background. Show the user the authorization URL from stderr and wait for the command to finish. For CI or remote hosts, skip login and use `RESEND_API_KEY` from a secret manager. See [references/auth.md](references/auth.md) for profiles.
 - All `delete`/`rm` commands require `--yes` in non-interactive mode.
 - If a command is broken, confusing, or missing something you needed, you can offer to tell the Resend team with `resend feedback`. Never send it on your own:
   1. Write the message about the CLI only: the command, the flags, the error code, and what you expected. Keep `--metadata` to the command name and error code.
@@ -118,7 +115,7 @@ The CLI auto-detects non-TTY environments and outputs JSON — no `--json` flag 
 
 ## Authentication
 
-Auth resolves: `RESEND_API_KEY` env > config file (`resend login --key` or `resend login --web`). Use `--profile` or `RESEND_PROFILE` for multi-profile.
+`RESEND_API_KEY` overrides the selected profile. Use `--profile` or `RESEND_PROFILE` to select a saved profile. For CI or remote hosts, have the user set `RESEND_API_KEY` through their secret manager and skip login. Never ask for the key in chat.
 
 **Credential safety:**
 - Never write a literal API key into a command, script, or file — it ends up in shell history, logs, and transcripts. Reference the environment (`"$RESEND_API_KEY"`) or use a stored profile (`resend login`).

@@ -11,12 +11,19 @@ Multi-step recipes for common Resend CLI tasks.
 npm install -g resend-cli                          # npm
 brew install resend/cli/resend                     # Homebrew (macOS / Linux)
 # Other install methods: https://resend.com/docs/cli
+```
 
-# Authenticate — pass the key from an env var or secret manager;
-# never type a literal key (it lands in shell history)
-resend login --key "$RESEND_API_KEY"
+For CI or a remote host, set `RESEND_API_KEY` through your secret manager and skip login. Only run this step when the browser and CLI are on the same machine:
 
-# Verify setup
+```bash
+if [ -z "${RESEND_API_KEY:-}" ]; then
+  resend login --web
+fi
+```
+
+Verify setup:
+
+```bash
 resend doctor -q
 ```
 
@@ -210,13 +217,9 @@ resend webhooks listen \
 ## 7. Profile Management
 
 ```bash
-# Add production profile (keys come from env vars / a secret manager — never literals)
-resend login --key "$RESEND_PROD_API_KEY"
-# When prompted, name it "production"
-
-# Add staging profile
-resend auth switch  # or create via login
-resend login --key "$RESEND_STAGING_API_KEY"
+# Approve each profile in the browser. RESEND_API_KEY overrides profiles.
+resend login --web --profile production
+resend login --web --profile staging
 
 # List profiles
 resend auth list

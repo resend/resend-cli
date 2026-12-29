@@ -224,7 +224,7 @@ async function handleOAuthLogin(
           noPrompt &&
           err instanceof Error &&
           err.name === OAUTH_TIMEOUT_ERROR_NAME
-            ? `${message} No callback reached 127.0.0.1, so the browser must run on the same machine as the CLI. On a remote host, use --key instead.`
+            ? `${message} No callback reached 127.0.0.1, so the browser must run on the same machine as the CLI. On a remote host, set RESEND_API_KEY through a secret manager and skip login.`
             : message,
         code: 'oauth_error',
       },
@@ -352,7 +352,7 @@ async function handleOAuthLogin(
 }
 
 export const loginCommand = new Command('login')
-  .description('Save a Resend API key')
+  .description('Log in with your browser or save an API key')
   .option(
     '--key <key>',
     'API key to store (required in non-interactive mode, unless --web is set)',
@@ -366,7 +366,7 @@ export const loginCommand = new Command('login')
     buildHelpText({
       setup: true,
       context:
-        'Non-interactive: pass --web or --key (no prompts will appear when stdin/stdout is not a TTY).\n  --web prints a URL to stderr and waits up to 5 minutes for you to approve the login in the browser.',
+        'Use --web to approve login in a browser on the same machine. The CLI prints a URL to stderr and waits up to 5 minutes.\nFor CI, set RESEND_API_KEY through your secret manager and skip login.',
       output: `  {"success":true,"config_path":"<path>","profile":"<name>"}`,
       errorCodes: [
         'missing_key',
@@ -379,12 +379,7 @@ export const loginCommand = new Command('login')
         'oauth_error',
         'oauth_state_mismatch',
       ],
-      examples: [
-        'resend login --web                (opens browser, no prompts)',
-        'resend login --key re_123456789',
-        'resend login                      (interactive — prompts and opens browser)',
-        'RESEND_API_KEY=re_123 resend emails send ...  (skip login; use env var directly)',
-      ],
+      examples: ['resend login --web', 'resend login', 'resend whoami'],
     }),
   )
   .action(async (opts, cmd) => {
@@ -410,7 +405,7 @@ export const loginCommand = new Command('login')
         outputError(
           {
             message:
-              'Missing --key flag. In non-interactive mode, run `resend login --web` to log in through the browser, or pass --key.',
+              'Run `resend login --web` to log in through the browser. For CI, set RESEND_API_KEY through your secret manager and skip login.',
             code: 'missing_key',
           },
           { json: globalOpts.json },
