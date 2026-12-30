@@ -1,9 +1,9 @@
 ---
 name: resend-cli
 description: >
-  Use when the user wants to run Resend commands in the shell, scripts, or CI/CD
-  pipelines. You can use all the endpoints of our API from it. Load this skill to
-  write reliable `resend` commands and to be more effective to the user.
+  Load when the user wants to do something with Resend in the shell, scripts, or
+  CI/CD pipelines through the Resend CLI. It includes how to send emails and React
+  Email templates, manage domains, contacts, broadcasts, webhooks, and API keys.
 license: MIT
 metadata:
   author: resend
