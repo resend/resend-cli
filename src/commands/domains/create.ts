@@ -44,7 +44,8 @@ export const createDomainCommand = new Command('create')
   yourself without asking again. Check for those CLIs and variables without printing values.
   Then run \`resend domains verify <id>\` and check \`resend domains get <id>\` until the
   status is "verified". If you can't edit the DNS, \`resend domains connect-link <id>\` gives
-  the user one-click setup links.`,
+  the user one-click setup links when the DNS provider supports it; when it returns
+  "supported": false, give the user the records from \`resend domains get <id>\`.`,
       output:
         '  Full domain object with DNS records array to configure in your DNS provider.',
       errorCodes: ['auth_error', 'missing_name', 'create_error'],
