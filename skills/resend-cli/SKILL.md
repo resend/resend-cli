@@ -1,9 +1,9 @@
 ---
 name: resend-cli
 description: >
-  Load when the user wants to do something with Resend in the shell, scripts, or
-  CI/CD pipelines through the Resend CLI. It includes how to send emails and React
-  Email templates, manage domains, contacts, broadcasts, webhooks, and API keys.
+  Load when the user wants to use Resend from the shell, scripts, or CI/CD, and
+  before you run any `resend` command. It covers sending emails and React Email
+  templates, and managing domains, contacts, broadcasts, webhooks, and API keys
 license: MIT
 metadata:
   author: resend
