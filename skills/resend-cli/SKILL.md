@@ -1,13 +1,9 @@
 ---
 name: resend-cli
 description: >
-  Operate the Resend platform from the terminal — send emails (including React Email
-  .tsx templates via --react-email), manage domains, contacts, broadcasts, templates,
-  webhooks, API keys, logs, automations, and events via the `resend` CLI. Use when the
-  user wants to run Resend commands in the shell, scripts, or CI/CD pipelines, or
-  send/preview React Email templates. Always load this skill before running `resend`
-  commands — it contains the non-interactive flag contract and gotchas that prevent
-  silent failures.
+  Use when the user wants to run Resend commands in the shell, scripts, or CI/CD
+  pipelines. You can use all the endpoints of our API from it. Load this skill to
+  write reliable `resend` commands and to be more effective to the user.
 license: MIT
 metadata:
   author: resend
